@@ -1,5 +1,8 @@
 # j-antplus
 
+![Maven Central Version](https://img.shields.io/maven-central/v/io.github.heyteacher/j-antplus)
+![GitHub License](https://img.shields.io/github/license/heyteacher/j-antplus)
+
 Java Library for speaking with ANT / ANT+ devices through a USB dongle.
 
 > [!NOTE]
