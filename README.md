@@ -15,10 +15,24 @@ Java Library for speaking with ANT / ANT+ devices through a USB dongle.
   - [Table of Contents](#table-of-contents)
   - [Features](#features)
     - [Bicycle Power profile](#bicycle-power-profile)
+      - [PowerDataPage10PowerOnly (0x10)](#powerdatapage10poweronly-0x10)
+      - [PowerDataPage13TorqueEffectivenessPedalSmoothness (0x13)](#powerdatapage13torqueeffectivenesspedalsmoothness-0x13)
+      - [PowerDataSubPage01CrankParameters* (0x01)](#powerdatasubpage01crankparameters-0x01)
+      - [PowerDataSubPage254AdvancedCapabilities2 (0xFE)](#powerdatasubpage254advancedcapabilities2-0xfe)
+      - [DataPage82BatteryStatus (0x52)](#datapage82batterystatus-0x52)
     - [Heart Rate profile](#heart-rate-profile)
+      - [HrmDataPage0Default (0x00)](#hrmdatapage0default-0x00)
+      - [HrmDataPage7BatteryStatus (0x07)](#hrmdatapage7batterystatus-0x07)
     - [Bicycle Speed and Cadence profile](#bicycle-speed-and-cadence-profile)
+      - [Cadence sensor](#cadence-sensor)
+        - [SpeedCadenceDataPage0Default (0x00)](#speedcadencedatapage0default-0x00)
+        - [SpeedCadenceDataPage4BatteryStatus (0x04)](#speedcadencedatapage4batterystatus-0x04)
+      - [Speed sensor](#speed-sensor)
+      - [Combined speed and cadence sensor](#combined-speed-and-cadence-sensor)
     - [Fitness Equipment Control (FE-C) profile](#fitness-equipment-control-fe-c-profile)
   - [Installing](#installing)
+    - [Gradle](#gradle)
+    - [Maven](#maven)
   - [Compatibility notes](#compatibility-notes)
     - [Android](#android)
     - [Linux](#linux)
@@ -33,108 +47,143 @@ Java Library for speaking with ANT / ANT+ devices through a USB dongle.
 ## Features
 
 I set up this project trying to talk to my personal ANT+ devices.
+
 Goal is to implement needed ant messages and ANT+ datapages in order to talk to following set of devices:
 
 ### **Bicycle Power profile**
 
-Tested with **Garmin Vector 3** and **Favero Assioma Duo** . Check out `PowerTest_Main` under `src/test`
+Tested with:
 
-Data pages tested:
+- **Garmin Vector 3**
+- **Favero Assioma Duo**
 
-- **PowerDataPage10PowerOnly** (`0x10`)
-  - *Instantaneous Power* Watts
-  - *Instantaneous Cadence* RPM
-  - *Pedal Power Distribution* %
+Check out `PowerTest_Main` under `src/test`
 
-- **PowerDataPage13TorqueEffectivenessPedalSmoothness** (`0x13`)
-  - *Left Torque Effectiveness* %
-    - *Left Pedal Smoothness* %
-    - *Right Pedal Smoothness* %
-    - *Combined Pedal Smoothness* enabled
+#### **PowerDataPage10PowerOnly** (`0x10`)
 
-- **PowerDataSubPage01CrankParameters** (`0x01`)
-  > [!IMPORTANT] received after sending `DataPage70Request` (`0x46`) page `0x02` sub page `0x01`
-  - *Crank Length* mm
+- *Instantaneous Power* Watts
+- *Instantaneous Cadence* RPM
+- *Pedal Power Distribution* %
 
-- **PowerDataSubPage254AdvancedCapabilities2** (`0xFE`)
-  > [!IMPORTANT] received after sending `DataPage70Request` (`0x46`) page `0x02` sub age `0xFE`
-  - *4 Hz Transmission* enabled / supported
-  - *8 Hz Transmission* enabled / supported
-  - *Power Phase* enabled / supported
-  - *PCO* enabled / supported
-  - *Rider Position* enabled / supported
-  - *Torque Barycenter* enabled / supported
+#### **PowerDataPage13TorqueEffectivenessPedalSmoothness** (`0x13`)
+  
+- *Left Torque Effectiveness* %
+- *Left Pedal Smoothness* %
+- *Right Pedal Smoothness* %
+- *Combined Pedal Smoothness* enabled
 
-- **DataPage82BatteryStatus**
-  - *Battery Status*: `NEW`, `GOOD`, `OK`, `LOW`, `CRITICAL`, `INVALID`
+#### *PowerDataSubPage01CrankParameters** (`0x01`)
+
+- *Crank Length* mm
+
+> [!IMPORTANT]
+> received after sending `DataPage70Request` (`0x46`) page `0x02` sub page `0x01`
+
+#### **PowerDataSubPage254AdvancedCapabilities2** (`0xFE`)
+
+- *4 Hz Transmission* enabled / supported
+- *8 Hz Transmission* enabled / supported
+- *Power Phase* enabled / supported
+- *PCO* enabled / supported
+- *Rider Position* enabled / supported
+- *Torque Barycenter* enabled / supported
+
+> [!IMPORTANT]
+received after sending `DataPage70Request` (`0x46`) page `0x02` sub age `0xFE`
+
+#### **DataPage82BatteryStatus** (`0x52`)
+
+- *Battery Status*: `NEW`, `GOOD`, `OK`, `LOW`, `CRITICAL`, `INVALID`
 
 ### **Heart Rate profile**
 
-Tested with **Garmin HRM3SS**, **Polar H9**, **GEOID HS500**, **Decathlon HMR BELT** and **Magene H64**. Check out `HrmTest_Main` under `src/test`
+Tested with:
 
-Data pages tested:
+- **Garmin HRM3SS**
+- **Polar H9**
+- **GEOID HS500**
+- **Decathlon HMR BELT**
+- **Magene H64**
 
-- **HrmDataPage0Default** (`0x00`)
-  - *Computed Heart Rate* BPM
+Check out `HrmTest_Main` under `src/test`
 
-- **HrmDataPage7BatteryStatus** (`0x07`)
-  - *Battery Status*: `NEW`, `GOOD`, `OK`, `LOW`, `CRITICAL`, `INVALID`
+#### **HrmDataPage0Default** (`0x00`)
+  
+- *Computed Heart Rate* BPM
+
+#### **HrmDataPage7BatteryStatus** (`0x07`)
+  
+- *Battery Status*: `NEW`, `GOOD`, `OK`, `LOW`, `CRITICAL`, `INVALID`
 
 > [!WARNING]
 > No support for legacy format (yet, because I don't own a legacy device). If you need it, check out HrmChannel to sniff the datapage 1st bit alternating every 4 packages.
 
 ### **Bicycle Speed and Cadence profile**
 
-- **Cadence sensor**
-  Tested with **Garmin Cadence Sensor** and **CYCPLUS C3 Mini**.
-  The sensor only measures the number of crank revolutions, the actual cadence has to be calculated by a consumer of this library from two different measurements.
-  Check out `CadenceTest_Main` under `src/test`
-
-  Data Page testes:
-
-  - **SpeedCadenceDataPage0Default** (`0x00`)
-    - *Instantaneous Cadence* RPM calculated from `cumulativeRevolutions` and `eventTime`
+#### **Cadence sensor**
   
-  - **SpeedCadenceDataPage4BatteryStatus** (`0x04`)
-    - *Battery Status*: `NEW`, `GOOD`, `OK`, `LOW`, `CRITICAL`, `INVALID`
+Tested with:
 
-- **Speed sensor**
-  - Basic support. Tested with **Garmin Speed Sensor**.
-  - The sensor only measures the number of wheel revolutions, the actual speed has to be calculated by a consumer of this library in conjunction with the wheel's diameter.
-  Check out `SpeedTest_Main` under `src/test`
+- **Garmin Cadence Sensor**
+- **CYCPLUS C3 Mini**.
 
-- **Combined speed and cadence sensor**
-  - Basic support. Not tested with a physical device yet. Check out `SpeedAndCadenceTest_Main` under `src/test`
+The sensor only measures the number of crank revolutions, the actual cadence has to be calculated by a consumer of this library from two different measurements.
+
+Check out `CadenceTest_Main` under `src/test`
+
+##### **SpeedCadenceDataPage0Default** (`0x00`)
+
+- *Instantaneous Cadence* RPM calculated from `cumulativeRevolutions` and `eventTime`
+  
+##### **SpeedCadenceDataPage4BatteryStatus** (`0x04`)
+  
+- *Battery Status*: `NEW`, `GOOD`, `OK`, `LOW`, `CRITICAL`, `INVALID`
+
+#### **Speed sensor**
+
+Basic support. Tested with **Garmin Speed Sensor**.
+
+The sensor only measures the number of wheel revolutions, the actual speed has to be calculated by a consumer of this library in conjunction with the wheel's diameter.
+
+Check out `SpeedTest_Main` under `src/test`
+
+#### **Combined speed and cadence sensor**
+
+Basic support. Not tested with a physical device yet.
+
+Check out `SpeedAndCadenceTest_Main` under `src/test`
 
 ### **Fitness Equipment Control (FE-C) profile**
 
-- Basic support. Tested with **Elite Suito** and **Tacx**. Check out `FecTest_Main` under `src/test`
-- Not all data pages implemented, yet.
-- TODO: Send command to adjust resistance
+Basic support. Tested with **Elite Suito** and **Tacx**. Check out `FecTest_Main` under `src/test`
+Not all data pages implemented, yet.
+
+> [!WARNING]
+> **TODO**: Send command to adjust resistance to be implemented.
 
 ## Installing
 
-- Gradle
+### Gradle
 
-  ```kotlin
-  implementation("io.github.heyteacher:j-antplus:$1")
-  ```
+```kotlin
+implementation("io.github.heyteacher:j-antplus:$1")
+```
 
-- Maven
+### Maven
 
-  ```xml
-  <dependency>
-      <groupId>io.github.heyteacher</groupId>
-      <artifactId>j-antplus</artifactId>
-      <version>$1</version>
-  </dependency>
+```xml
+<dependency>
+    <groupId>io.github.heyteacher</groupId>
+    <artifactId>j-antplus</artifactId>
+    <version>$1</version>
+</dependency>
   ```
 
 ## Compatibility notes
 
 ### Android
 
-It uses built-in `android.hardware.usb` instead of `usb4java-javax`
+Implemented using native android API `android.hardware.usb` instead of `usb4java-javax` which is not supported on android.
 
 See [flutter_antplus](https://codeberg.org/heyteacher/flutter_antplus) example for configure android application
 
