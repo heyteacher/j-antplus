@@ -47,7 +47,7 @@
                 <artifactId>maven-release-plugin</artifactId>
                 <version>3.3.1</version>
                 <configuration>
-                    <scmCommentPrefix>build:</scmCommentPrefix>
+                    <scmCommentPrefix>build(release):</scmCommentPrefix>
                     <preparationProfiles>releasePrepare</preparationProfiles>
                     <releaseProfiles>releasePerform</releaseProfiles>
                 </configuration>
@@ -161,7 +161,7 @@
                         <version>2.2.1</version>
                         <configuration>
                             <includes>CHANGELOG.md</includes>
-                            <message>docs: update CHANGELOG</message>
+                            <message>build(release): add version ${project.version} in CHANGELOG</message>
                         </configuration>
                         <executions>
                             <execution>
