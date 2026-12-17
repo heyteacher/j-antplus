@@ -2,6 +2,32 @@
 
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
+## [j-antplus-0.4.2] - 2026-12-17
+
+### 🛠️ Build [0.4.2]
+
+- Prepare for next development iteration ([9f465cf](http://github.com/heyteacher/j-antplus/commit/9f465cf3880aa2b17f17e4895d1e4ec9b618d07e)) by **heyteacher**
+- Move github release outside maven ([e79b371](http://github.com/heyteacher/j-antplus/commit/e79b371569932816b9bd6db6dcfd625d73473d8e)) by **heyteacher**
+- Set commit prefix in release task as `build(release)` and skip in CHANGELOG.md generation ([652bd51](http://github.com/heyteacher/j-antplus/commit/652bd51e4389a23b440472c892ff4231a9bbe5d7)) by **heyteacher**
+
+### 🚜 Refactor [0.4.2]
+
+- Fix warnings ([daf0e4b](http://github.com/heyteacher/j-antplus/commit/daf0e4b8b69ddac78fad1f588c4e9d141268af6b)) by **heyteacher**
+
+### 📚 Documentation [0.4.2]
+
+- Add Maven Central and license badges to README ([de5a6d0](http://github.com/heyteacher/j-antplus/commit/de5a6d063ba066210494dceffe9d494596c98795)) by **heyteacher**
+- Reorganize sections in README ([e8e9865](http://github.com/heyteacher/j-antplus/commit/e8e9865fa230afdd2122cabd0a12fede89ca2173)) by **heyteacher**
+
+### 🧪 Testing [0.4.2]
+
+- Add interactive CLI menu to power test main for capabilities and crank length ([7face81](http://github.com/heyteacher/j-antplus/commit/7face81895750f942fe81e136cc24486ef9e3dab)) by **heyteacher**
+
+### ⚙️ Miscellaneous Tasks [0.4.2]
+
+- Configure logback default level to `info` ([8de3b8b](http://github.com/heyteacher/j-antplus/commit/8de3b8b66489e7d597cfa06a056d90a0661e4034)) by **heyteacher**
+- Add VS Code current java file launcher and settings ([f2b7cc8](http://github.com/heyteacher/j-antplus/commit/f2b7cc8f1767b6d2c11754f168eba5657d227454)) by **heyteacher**
+
 ## [j-antplus-0.4.1] - 2026-11-28
 
 ### 🛠️ Build [0.4.1]
@@ -9,10 +35,12 @@ All notable changes to this project will be documented in this file. See [conven
 - Prepare for next development iteration ([25ad989](http://github.com/heyteacher/j-antplus/commit/25ad989d9ebd128414e68883886758fa955dde06)) by **heyteacher**
 - Add script `tool/release.sh` which run maven release prepare and perform ([8882c19](http://github.com/heyteacher/j-antplus/commit/8882c1908cd47d8a33f40fdaf7a4905796d08d17)) by **heyteacher**
 - Add GitHub release automation script in perform release goal ([4a127f5](http://github.com/heyteacher/j-antplus/commit/4a127f5075780302ed060981792765dd1b4d2c14)) by **heyteacher**
+- Prepare release j-antplus-0.4.1 ([63c92d3](http://github.com/heyteacher/j-antplus/commit/63c92d3c0eee0e8beb9dfcb3625589a4be5db203)) by **heyteacher**
 
 ### 📚 Documentation [0.4.1]
 
 - Enhanced `README.md` adding TOC, formatting markdown and extending features ([7db806e](http://github.com/heyteacher/j-antplus/commit/7db806e83f992521e96aa0d415751fc9a67b6660)) by **heyteacher**
+- Update CHANGELOG ([1cd520b](http://github.com/heyteacher/j-antplus/commit/1cd520b60fe232ca6c3fe4ac0de1ee38957d57ba)) by **heyteacher**
 
 ## [j-antplus-0.4.0] - 2026-11-26
 
