@@ -50,7 +50,7 @@ public class HRMChannel extends AntChannel {
 	/**
 	 * Pair with a known device.
 	 *
-	 * @param device     the device to pair with
+	 * @param device       the device to pair with
 	 * @param deviceNumber the device number
 	 */
 	public HRMChannel(AbstractAntUsbDevice device, Long deviceNumber) {
@@ -72,9 +72,9 @@ public class HRMChannel extends AntChannel {
 	public void subscribeTo(Flux<AntMessage> messageFlux) {
 		eventFlux = messageFlux
 				.filter(this::isMatchingAntMessage)
-				.distinctUntilChanged(AntMessage::toByteArray, Arrays::equals);
+				.distinctUntilChanged(page -> page != null ? page.toByteArray() : new byte[] {}, Arrays::equals);
 
-//        messageFlux.take(1).subscribe(message -> requestHrmInfo());
+		// messageFlux.take(1).subscribe(message -> requestHrmInfo());
 	}
 
 	@Override
@@ -90,6 +90,5 @@ public class HRMChannel extends AntChannel {
 		}
 		return false;
 	}
-
 
 }

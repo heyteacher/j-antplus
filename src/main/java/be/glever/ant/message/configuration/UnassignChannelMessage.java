@@ -42,13 +42,11 @@ public class UnassignChannelMessage extends AbstractAntMessage implements AntBlo
 
     @Override
     public byte[] getMessageContent() {
-        return new byte[]{channelNumber};
+        return new byte[] { channelNumber };
     }
 
     @Override
     public void setMessageBytes(byte[] messageContentBytes) throws AntException {
-        // TODO Auto-generated method stub
-
     }
 
     @Override

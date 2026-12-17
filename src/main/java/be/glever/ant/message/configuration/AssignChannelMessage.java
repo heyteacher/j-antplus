@@ -32,9 +32,9 @@ public class AssignChannelMessage extends AbstractAntMessage implements AntBlock
     /**
      * Constructs a new {@link AssignChannelMessage}.
      *
-     * @param channelNumber the channel number
-     * @param channelType the channel type
-     * @param networkNumber the network number
+     * @param channelNumber      the channel number
+     * @param channelType        the channel type
+     * @param networkNumber      the network number
      * @param extendedAssignment the extended assignment
      */
     public AssignChannelMessage(byte channelNumber, byte channelType, byte networkNumber, Byte extendedAssignment) {
@@ -48,7 +48,7 @@ public class AssignChannelMessage extends AbstractAntMessage implements AntBlock
      * Constructs a new {@link AssignChannelMessage}.
      *
      * @param channelNumber the channel number
-     * @param channelType the channel type
+     * @param channelType   the channel type
      * @param networkNumber the network number
      */
     public AssignChannelMessage(byte channelNumber, byte channelType, byte networkNumber) {
@@ -73,7 +73,6 @@ public class AssignChannelMessage extends AbstractAntMessage implements AntBlock
 
     @Override
     public void setMessageBytes(byte[] messageContentBytes) throws AntException {
-        // TODO Auto-generated method stub
 
     }
 

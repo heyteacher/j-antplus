@@ -21,7 +21,7 @@ public class ChannelRfFrequencyMessage extends AbstractAntMessage implements Ant
     /**
      * Constructs a new {@link ChannelRfFrequencyMessage}.
      *
-     * @param channelNumber the channel number
+     * @param channelNumber      the channel number
      * @param channelRfFrequency the channel rf frequency
      */
     public ChannelRfFrequencyMessage(byte channelNumber, byte channelRfFrequency) {
@@ -53,8 +53,6 @@ public class ChannelRfFrequencyMessage extends AbstractAntMessage implements Ant
 
     @Override
     public void setMessageBytes(byte[] messageContentBytes) throws AntException {
-        // TODO Auto-generated method stub
-
     }
 
     @Override

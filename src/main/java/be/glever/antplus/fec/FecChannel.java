@@ -26,11 +26,12 @@ public class FecChannel extends AntChannel {
 	/**
 	 * Channel frequency.
 	 */
-	public static final byte CHANNEL_FREQUENCY = 0x39;  // RF Channel 57 (2457MHz)
+	public static final byte CHANNEL_FREQUENCY = 0x39; // RF Channel 57 (2457MHz)
 	/**
 	 * Default public network.
 	 */
 	public static final byte DEFAULT_PUBLIC_NETWORK = 0x00;
+	@SuppressWarnings("unused")
 	private static final Log LOG = Log.getLogger(FecChannel.class);
 
 	/**
@@ -55,11 +56,13 @@ public class FecChannel extends AntChannel {
 	/**
 	 * Pair with a known device.
 	 * <p>
-	 * > The device number needs to be as unique as possible across production units. An example of achieving this specification is
-	 * to use the lowest two bytes of the serial number of the device for the device number of the ANT channel parameter; ensure
+	 * > The device number needs to be as unique as possible across production
+	 * units. An example of achieving this specification is
+	 * to use the lowest two bytes of the serial number of the device for the device
+	 * number of the ANT channel parameter; ensure
 	 * that the device has a set serial number.
 	 *
-	 * @param device     the device to pair with
+	 * @param device       the device to pair with
 	 * @param deviceNumber the device number
 	 */
 	public FecChannel(AbstractAntUsbDevice device, Long deviceNumber) {
@@ -81,7 +84,7 @@ public class FecChannel extends AntChannel {
 	public void subscribeTo(Flux<AntMessage> messageFlux) {
 		eventFlux = messageFlux
 				.filter(this::isMatchingAntMessage)
-				.distinctUntilChanged(AntMessage::toByteArray, Arrays::equals);
+				.distinctUntilChanged(page -> page != null ? page.toByteArray() : new byte[] {}, Arrays::equals);
 	}
 
 	@Override

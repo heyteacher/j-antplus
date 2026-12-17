@@ -22,7 +22,7 @@ public class ChannelPeriodMessage extends AbstractAntMessage implements AntBlock
      * Constructs a new {@link ChannelPeriodMessage}.
      *
      * @param channelNumber the channel number
-     * @param period the period
+     * @param period        the period
      */
     public ChannelPeriodMessage(byte channelNumber, byte[] period) {
         this.channelNumber = channelNumber;
@@ -53,8 +53,6 @@ public class ChannelPeriodMessage extends AbstractAntMessage implements AntBlock
 
     @Override
     public void setMessageBytes(byte[] messageContentBytes) throws AntException {
-        // TODO Auto-generated method stub
-
     }
 
     @Override

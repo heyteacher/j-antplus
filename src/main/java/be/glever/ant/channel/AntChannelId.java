@@ -8,16 +8,19 @@ import be.glever.ant.constants.AntPlusDeviceType;
 public class AntChannelId {
 
     private AntChannelTransmissionType transmissionType;
-    private byte deviceType; // set by master device, 0 for slave devices. TODO MSB is a pairing bit. split device type from pairing bit?
-    private byte[] deviceNumber; // TODO remember this is little endian
+    private byte deviceType; // set by master device, 0 for slave devices. TODO MSB is a pairing bit. split
+                             // device type from pairing bit?
+    private byte[] deviceNumber; // remember this is little endian
 
     /**
      * Create a new AntChannelId.
+     * 
      * @param transmissionType transmission type
-     * @param deviceType device type
-     * @param deviceNumber device number
+     * @param deviceType       device type
+     * @param deviceNumber     device number
      */
-    public AntChannelId(AntChannelTransmissionType transmissionType, AntPlusDeviceType deviceType, byte[] deviceNumber) {
+    public AntChannelId(AntChannelTransmissionType transmissionType, AntPlusDeviceType deviceType,
+            byte[] deviceNumber) {
         this.transmissionType = transmissionType;
         this.deviceType = deviceType.value();
         this.deviceNumber = deviceNumber;
@@ -79,6 +82,5 @@ public class AntChannelId {
     public void setDeviceNumber(byte[] deviceNumber) {
         this.deviceNumber = deviceNumber;
     }
-
 
 }

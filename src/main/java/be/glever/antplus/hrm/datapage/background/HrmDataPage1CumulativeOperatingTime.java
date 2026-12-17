@@ -15,6 +15,7 @@ public class HrmDataPage1CumulativeOperatingTime extends AbstractHRMDataPage {
      * Data page number.
      */
     public static final byte PAGE_NR = 0x1;
+    @SuppressWarnings("unused")
     private static final Log LOG = Log.getLogger(HrmDataPage1CumulativeOperatingTime.class);
 
     /**
@@ -29,7 +30,9 @@ public class HrmDataPage1CumulativeOperatingTime extends AbstractHRMDataPage {
     /**
      * Returns the cumulative operating time.
      *
-     * @return The time in seconds since the last reset (= battery replace) of the HRM. This value rolls over at 33554430 seconds ( 9320 hours or 388.x days)
+     * @return The time in seconds since the last reset (= battery replace) of the
+     *         HRM. This value rolls over at 33554430 seconds ( 9320 hours or 388.x
+     *         days)
      */
     public int getCumulativeOperatingTime() {
         return 2 * ByteUtils.fromUnsignedBytes(getPageSpecificBytes());
@@ -40,9 +43,9 @@ public class HrmDataPage1CumulativeOperatingTime extends AbstractHRMDataPage {
         return PAGE_NR;
     }
 
-
     @Override
     public String toString() {
-        return String.format("%s, {%s, CumulativeOperatingTime=%s (%s)}", getClass().getSimpleName(), super.getToString(), getCumulativeOperatingTime(), Duration.ofSeconds(getCumulativeOperatingTime()));
+        return String.format("%s, {%s, CumulativeOperatingTime=%s (%s)}", getClass().getSimpleName(),
+                super.getToString(), getCumulativeOperatingTime(), Duration.ofSeconds(getCumulativeOperatingTime()));
     }
 }

@@ -8,7 +8,7 @@ import be.glever.ant.util.ByteUtils;
 /**
  * Represents an unknown message not recognized and not supported
  */
-public class UnknownMessage extends AbstractAntMessage implements AntMessage {
+public class UnknownMessage extends AbstractAntMessage {
 
     private final byte[] bytes;
 
@@ -33,6 +33,7 @@ public class UnknownMessage extends AbstractAntMessage implements AntMessage {
 
     @Override
     public String toString() {
-        return "UnknownMessage [msgId=" + ByteUtils.hexString(getMessageId()) + ", bytes=" + ByteUtils.hexString(bytes) + "]";
+        return "UnknownMessage [msgId=" + ByteUtils.hexString(getMessageId()) + ", bytes=" + ByteUtils.hexString(bytes)
+                + "]";
     }
 }

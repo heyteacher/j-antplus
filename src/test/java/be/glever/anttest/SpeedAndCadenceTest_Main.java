@@ -34,7 +34,7 @@ public class SpeedAndCadenceTest_Main {
             device.closeAllChannels(); // channels stay open on usb dongle even if program shuts down.
             SpeedChannel channel = new SpeedChannel(device);
             channel.getEvents().doOnNext(this::handle).subscribe();
-            int ignored = System.in.read();
+            System.in.read();
         }
     }
 

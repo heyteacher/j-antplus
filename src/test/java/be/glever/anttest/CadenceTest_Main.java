@@ -16,7 +16,6 @@ import be.glever.util.logging.Log;
 import java.io.IOException;
 import java.util.List;
 
-
 public class CadenceTest_Main {
     private static final Log LOG = Log.getLogger(CadenceTest_Main.class);
     final private SpeedCadenceDataPageRegistry registry = new SpeedCadenceDataPageRegistry();
@@ -33,7 +32,7 @@ public class CadenceTest_Main {
             device.closeAllChannels(); // channels stay open on usb dongle even if program shuts down.
             CadenceChannel channel = new CadenceChannel(device);
             channel.getEvents().doOnNext(this::handle).subscribe();
-            int ignoredResult = System.in.read();
+            System.in.read();
         }
     }
 
@@ -47,9 +46,9 @@ public class CadenceTest_Main {
             removeToggleBit(payLoad);
             AbstractAntPlusDataPage dataPage = registry.constructDataPage(payLoad);
 
-            //LOG.debug(() -> "Received datapage " + dataPage.toString());
+            // LOG.debug(() -> "Received datapage " + dataPage.toString());
             if (dataPage instanceof DataPage78MultiComponentSystemManufacturersInformation infoPage) {
-                LOG.info (() -> String.format(
+                LOG.info(() -> String.format(
                         "Manufacturer id %s Model Number %s",
                         ByteUtils.hexString(infoPage.getManufacturerId()),
                         ByteUtils.hexString(infoPage.getModelNumber())));
@@ -62,9 +61,9 @@ public class CadenceTest_Main {
                 System.out.println("The crank is moving? " + ((SpeedCadenceDataPage5Motion) dataPage).isMoving());
             }
         }
-        //else {
-            //LOG.warn(()->format("Ignoring message  %s", antMessage));
-        //}
+        // else {
+        // LOG.warn(()->format("Ignoring message %s", antMessage));
+        // }
     }
 
     private void calcCadence(AbstractSpeedCadenceDataPage dataPage) {
@@ -80,7 +79,8 @@ public class CadenceTest_Main {
         long speedEventTime = dataPage.getEventTime();
 
         // Can only calculate speed, if we've actually moved yet
-        double cadence = (prevCadenceEventTime == 0) ? 0 : calculateCadence(prevCadenceRevCount, curCadenceRevCount, prevCadenceEventTime, speedEventTime);
+        double cadence = (prevCadenceEventTime == 0) ? 0
+                : calculateCadence(prevCadenceRevCount, curCadenceRevCount, prevCadenceEventTime, speedEventTime);
 
         System.out.println("The crank is being rotated at " + cadence + " RPM.");
 

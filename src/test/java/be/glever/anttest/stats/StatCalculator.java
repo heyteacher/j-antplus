@@ -1,6 +1,5 @@
 package be.glever.anttest.stats;
 
-import be.glever.antplus.hrm.datapage.AbstractHRMDataPage;
 import be.glever.antplus.hrm.datapage.main.HrmDataPage4PreviousHeartBeatEvent;
 import be.glever.util.logging.Log;
 
@@ -11,9 +10,8 @@ import java.util.List;
  * for fun. push antmessages and retrieve some stats after the push.
  */
 public class StatCalculator {
-    //    public static final long HEARTBEAT_UNITS_SEC = 1 / 1024; // TODO bug. resolves to 0.
     public static final long HEARTBEAT_ROLLOVER = 64000;
-    public static final long HEARTBEAT_ROLLOVER_IN_MILLIS = 62500; //1000 * (HEARTBEAT_UNITS_SEC * HEARTBEAT_ROLLOVER);
+    public static final long HEARTBEAT_ROLLOVER_IN_MILLIS = 62500; // 1000 * (HEARTBEAT_ROLLOVER / 1024);
     private static final Log LOG = Log.getLogger(StatCalculator.class);
     private final List<HrmDataPage4PreviousHeartBeatEvent> heartBeats = new ArrayList<>();
 
@@ -34,16 +32,19 @@ public class StatCalculator {
 
         final int listSize = 500;
         List<HrmDataPage4PreviousHeartBeatEvent> periodHeartBeats = getLast(heartBeats, listSize);
-        List<HrmDataPage4PreviousHeartBeatEvent> rmssdPeriod = getLast(heartBeats, listSize);
 
         double meanRr = calcMeanRr(periodHeartBeats);
         double standardDeviationDelta = calcStdDevRr(periodHeartBeats, meanRr);
         double rmssd = calcRmssd(periodHeartBeats);
-        double meanHeartRate = periodHeartBeats.stream().mapToDouble(AbstractHRMDataPage::getComputedHeartRateInBpm).average().orElse(0);
+        double meanHeartRate = periodHeartBeats.stream()
+                .mapToDouble(page -> page == null ? 0 : page.getComputedHeartRateInBpm())
+                .average().orElse(0);
 
-//        double meanRr = calcMeanRr(rmssdPeriod);
-//        double standardDeviationDelta = calcStdDevRr(rmssdPeriod, meanRr);
-//        double rmssd = calcRmssd(rmssdPeriod);
+        // List<HrmDataPage4PreviousHeartBeatEvent> rmssdPeriod = getLast(heartBeats,
+        // listSize);
+        // double meanRr = calcMeanRr(rmssdPeriod);
+        // double standardDeviationDelta = calcStdDevRr(rmssdPeriod, meanRr);
+        // double rmssd = calcRmssd(rmssdPeriod);
 
         statSummary.setMeanRr(meanRr);
         statSummary.setStdDevRr(standardDeviationDelta);
@@ -54,8 +55,10 @@ public class StatCalculator {
         return statSummary;
     }
 
-    private List<HrmDataPage4PreviousHeartBeatEvent> getLast(List<HrmDataPage4PreviousHeartBeatEvent> heartBeats, int slice) {
-        return heartBeats.size() < slice ? heartBeats : heartBeats.subList(heartBeats.size() - slice, heartBeats.size());
+    private List<HrmDataPage4PreviousHeartBeatEvent> getLast(List<HrmDataPage4PreviousHeartBeatEvent> heartBeats,
+            int slice) {
+        return heartBeats.size() < slice ? heartBeats
+                : heartBeats.subList(heartBeats.size() - slice, heartBeats.size());
     }
 
     private double calcStdDevRr(List<HrmDataPage4PreviousHeartBeatEvent> periodHeartBeats, double meanDelta) {

@@ -32,7 +32,7 @@ public class FecTest_Main {
             FecChannel channel = new FecChannel(device);
             channel.getEvents().doOnNext(this::handle).subscribe();
 
-            int ignoredResult = System.in.read();
+            System.in.read();
         }
     }
 
@@ -87,7 +87,7 @@ public class FecTest_Main {
             }
 
         } else {
-            LOG.warn(()->format("Ignoring message  %s", antMessage));
+            LOG.warn(() -> format("Ignoring message  %s", antMessage));
         }
     }
 

@@ -32,7 +32,7 @@ public class HrmTest_Main {
             device.closeAllChannels(); // channels stay open on usb dongle even if program shuts down.
             HRMChannel channel = new HRMChannel(device);
             channel.getEvents().doOnNext(this::handle).subscribe();
-            int ignoredResult = System.in.read();
+            System.in.read();
         }
     }
 
@@ -48,20 +48,20 @@ public class HrmTest_Main {
 
             switch (dataPage) {
                 case HrmDataPage0Default defaultDataPage ->
-                        LOG.debug(() -> format("PageNumber 0x%02X ComputedHeartRateInBpm %s ",
-                                dataPage.getPageNumber(),
-                                defaultDataPage.getComputedHeartRateInBpm()));
+                    LOG.debug(() -> format("PageNumber 0x%02X ComputedHeartRateInBpm %s ",
+                            dataPage.getPageNumber(),
+                            defaultDataPage.getComputedHeartRateInBpm()));
                 case HrmDataPage2ManufacturerInformation hrmDataPage2ManufacturerInformation -> LOG.debug(() -> format(
-                                "PageNumber: 0x%02X Manufacturer Information, DeviceNumber: %s, " +
-                                        "DeviceNumberAsString: %s, ManufacturerId: %s, " +
-                                        "ComputedHeartRateInBpm %s",
-                                hrmDataPage2ManufacturerInformation.getPageNumber(),
-                                hrmDataPage2ManufacturerInformation.getDeviceNumber(),
-                                hrmDataPage2ManufacturerInformation.getDeviceNumberAsString(),
-                                hrmDataPage2ManufacturerInformation.getManufacturerId(),
-                                hrmDataPage2ManufacturerInformation.getComputedHeartRateInBpm()));
+                        "PageNumber: 0x%02X Manufacturer Information, DeviceNumber: %s, " +
+                                "DeviceNumberAsString: %s, ManufacturerId: %s, " +
+                                "ComputedHeartRateInBpm %s",
+                        hrmDataPage2ManufacturerInformation.getPageNumber(),
+                        hrmDataPage2ManufacturerInformation.getDeviceNumber(),
+                        hrmDataPage2ManufacturerInformation.getDeviceNumberAsString(),
+                        hrmDataPage2ManufacturerInformation.getManufacturerId(),
+                        hrmDataPage2ManufacturerInformation.getComputedHeartRateInBpm()));
                 case HrmDataPage4PreviousHeartBeatEvent hrmDataPage4PreviousHeartBeatEvent ->
-                        calcStats(hrmDataPage4PreviousHeartBeatEvent);
+                    calcStats(hrmDataPage4PreviousHeartBeatEvent);
                 default -> LOG.debug(() -> format("PageNumber 0x%02X", dataPage.getPageNumber()));
             }
         }
@@ -78,7 +78,6 @@ public class HrmTest_Main {
             LOG.info(statSummary::toString);
         }
     }
-
 
     /**
      * For the moment not taking the legacy hrm devices into account.

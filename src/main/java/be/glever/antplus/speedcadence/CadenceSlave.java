@@ -14,6 +14,7 @@ import be.glever.ant.usb.AbstractAntUsbDevice;
  */
 public class CadenceSlave {
 
+    @SuppressWarnings("unused")
     private static final byte ANTPLUS_SPEED_CADENCE_FREQUENCY = (byte) 57; // 2457Mhz
     final private AbstractAntUsbDevice abstractAntUsbDevice;
 
@@ -38,36 +39,45 @@ public class CadenceSlave {
         byte channelNumber = 0x00;
 
         // ASSIGN CHANNEL
-        NetworkKeyMessage networkKeyMessage = new NetworkKeyMessage(channelNumber, channel.getNetwork().getNetworkKey());
-        ChannelEventOrResponseMessage setNetworkKeyResponse = (ChannelEventOrResponseMessage) abstractAntUsbDevice.sendBlocking(networkKeyMessage);
+        NetworkKeyMessage networkKeyMessage = new NetworkKeyMessage(channelNumber,
+                channel.getNetwork().getNetworkKey());
+        ChannelEventOrResponseMessage setNetworkKeyResponse = (ChannelEventOrResponseMessage) abstractAntUsbDevice
+                .sendBlocking(networkKeyMessage);
         if (setNetworkKeyResponse.getResponseCode() != ChannelEventResponseCode.RESPONSE_NO_ERROR) {
             throw new RuntimeException("Could not set network key");
         }
 
         AssignChannelMessage assignChannelMessage = new AssignChannelMessage(channelNumber, (byte) 0x40, (byte) 0x00);
-        ChannelEventOrResponseMessage response = (ChannelEventOrResponseMessage) abstractAntUsbDevice.sendBlocking(assignChannelMessage);
+        ChannelEventOrResponseMessage response = (ChannelEventOrResponseMessage) abstractAntUsbDevice
+                .sendBlocking(assignChannelMessage);
         if (response.getResponseCode() != ChannelEventResponseCode.RESPONSE_NO_ERROR) {
             throw new RuntimeException("Could not assign channel");
         }
 
-        ChannelIdMessage channelIdMessage = new ChannelIdMessage(channelNumber, new byte[]{0x00, 0x00}, AntPlusDeviceType.HRM.value(), (byte) 0x00);
-        ChannelEventOrResponseMessage channelIdResponse = (ChannelEventOrResponseMessage) abstractAntUsbDevice.sendBlocking(channelIdMessage);
+        ChannelIdMessage channelIdMessage = new ChannelIdMessage(channelNumber, new byte[] { 0x00, 0x00 },
+                AntPlusDeviceType.HRM.value(), (byte) 0x00);
+        ChannelEventOrResponseMessage channelIdResponse = (ChannelEventOrResponseMessage) abstractAntUsbDevice
+                .sendBlocking(channelIdMessage);
         if (channelIdResponse.getResponseCode() != ChannelEventResponseCode.RESPONSE_NO_ERROR) {
             throw new RuntimeException("Could set channelId");
         }
-        ChannelPeriodMessage channelPeriodMessage = new ChannelPeriodMessage(channelNumber, CadenceChannel.CHANNEL_PERIOD);
-        ChannelEventOrResponseMessage channelPeriodResponseMessage = (ChannelEventOrResponseMessage) abstractAntUsbDevice.sendBlocking(channelPeriodMessage);
+        ChannelPeriodMessage channelPeriodMessage = new ChannelPeriodMessage(channelNumber,
+                CadenceChannel.CHANNEL_PERIOD);
+        ChannelEventOrResponseMessage channelPeriodResponseMessage = (ChannelEventOrResponseMessage) abstractAntUsbDevice
+                .sendBlocking(channelPeriodMessage);
         if (channelPeriodResponseMessage.getResponseCode() != ChannelEventResponseCode.RESPONSE_NO_ERROR) {
             throw new RuntimeException("Could set channel period");
         }
 
         ChannelRfFrequencyMessage channelRfFrequencyMessage = new ChannelRfFrequencyMessage(channelNumber, (byte) 0x39);
-        ChannelEventOrResponseMessage channelRfFrequencyResponse = (ChannelEventOrResponseMessage) abstractAntUsbDevice.sendBlocking(channelRfFrequencyMessage);
+        ChannelEventOrResponseMessage channelRfFrequencyResponse = (ChannelEventOrResponseMessage) abstractAntUsbDevice
+                .sendBlocking(channelRfFrequencyMessage);
         if (channelRfFrequencyResponse.getResponseCode() != ChannelEventResponseCode.RESPONSE_NO_ERROR) {
             throw new RuntimeException("Could not set rf frequency");
         }
 
-        response = (ChannelEventOrResponseMessage) abstractAntUsbDevice.sendBlocking(new OpenChannelMessage(response.getChannelNumber()));
+        response = (ChannelEventOrResponseMessage) abstractAntUsbDevice
+                .sendBlocking(new OpenChannelMessage(response.getChannelNumber()));
         if (response.getResponseCode() != ChannelEventResponseCode.RESPONSE_NO_ERROR) {
             throw new RuntimeException("Could not open channel");
         }

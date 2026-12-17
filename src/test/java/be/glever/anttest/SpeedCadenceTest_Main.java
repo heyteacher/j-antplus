@@ -37,7 +37,7 @@ public class SpeedCadenceTest_Main {
             CadenceChannel cadenceChannel = new CadenceChannel(device);
             cadenceChannel.getEvents().doOnNext(this::handle).subscribe();
 
-            int ignored = System.in.read();
+            System.in.read();
         }
     }
 

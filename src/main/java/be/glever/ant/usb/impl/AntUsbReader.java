@@ -41,15 +41,18 @@ public class AntUsbReader extends AbstractAntUsbReader {
                         try {
                             Thread.sleep(10);
                         } catch (InterruptedException ie) {
-                            boolean ignored = Thread.interrupted();
+                            Thread.interrupted();
                         }
                     } else {
-                        LOG.debug(() -> format("Read %s bytes", ByteUtils.hexString(Arrays.copyOfRange(buffer, 0, 15))));
+                        LOG.debug(
+                                () -> format("Read %s bytes", ByteUtils.hexString(Arrays.copyOfRange(buffer, 0, 15))));
                         if (buffer[0] == SYNC) {
                             usbMessageSink.next(AntMessageRegistry.from(buffer));
                         } else {
-                            // if this happens too much, treat buffer as 'sliding window' instead of only relying on first byte
-                            LOG.warn(() -> format("Buffer %s didn't start with sync byte. Ignoring...", ByteUtils.hexString(buffer)));
+                            // if this happens too much, treat buffer as 'sliding window' instead of only
+                            // relying on first byte
+                            LOG.warn(() -> format("Buffer %s didn't start with sync byte. Ignoring...",
+                                    ByteUtils.hexString(buffer)));
                         }
                     }
 

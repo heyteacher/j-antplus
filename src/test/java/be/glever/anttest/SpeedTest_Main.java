@@ -27,7 +27,7 @@ public class SpeedTest_Main {
             device.closeAllChannels(); // channels stay open on usb dongle even if program shuts down.
             SpeedChannel channel = new SpeedChannel(device);
             channel.getEvents().doOnNext(this::handle).subscribe();
-            int ignored = System.in.read();
+            System.in.read();
         }
     }
 
@@ -46,9 +46,9 @@ public class SpeedTest_Main {
                 calcSpeedDistance((SpeedCadenceDataPage5Motion) dataPage);
             }
         }
-        //else {
-            //LOG.warn(()->format("Ignoring message  %s", antMessage));
-        //}
+        // else {
+        // LOG.warn(()->format("Ignoring message %s", antMessage));
+        // }
     }
 
     private void calcSpeedDistance(SpeedCadenceDataPage5Motion dataPage) {
@@ -66,15 +66,16 @@ public class SpeedTest_Main {
         boolean isMoving = dataPage.isMoving();
 
         // Can only calculate speed, if we've actually moved yet
-        double speed = (prevSpeedEventTime == 0) ? 0 : calculateSpeed(circumference, prevSpeedRevCount, curRevCount, prevSpeedEventTime, speedEventTime);
+        double speed = (prevSpeedEventTime == 0) ? 0
+                : calculateSpeed(circumference, prevSpeedRevCount, curRevCount, prevSpeedEventTime, speedEventTime);
         double kmhSpeed = speed * 3.6;
         double travelledDistance = calculateDistance(circumference, curRevCount, firstSpeedRevCount);
 
         LOG.info(() -> (String.format(
                 "The bike is currently moving %s, speed %s km/h and travelled %s m.  ",
-                isMoving ,
+                isMoving,
                 kmhSpeed,
-                travelledDistance )));
+                travelledDistance)));
 
         prevSpeedRevCount = curRevCount;
         prevSpeedEventTime = speedEventTime;
@@ -84,13 +85,14 @@ public class SpeedTest_Main {
      * Calculate the speed in m/s from a current and a previous measurement
      *
      * @param circumference of the wheel
-     * @param  prevRevCount the previous revolution count
-     * @param curRevCount the current revolution count
-     * @param prevTime the previous time
-     * @param curTime  the current time
+     * @param prevRevCount  the previous revolution count
+     * @param curRevCount   the current revolution count
+     * @param prevTime      the previous time
+     * @param curTime       the current time
      * @return the speed in m/s
      */
-    private double calculateSpeed(double circumference, int prevRevCount, int curRevCount, long prevTime, long curTime) {
+    private double calculateSpeed(double circumference, int prevRevCount, int curRevCount, long prevTime,
+            long curTime) {
         double timeDiff = curTime - prevTime;
         double revDiff = curRevCount - prevRevCount;
         return 1000 * circumference * (revDiff / timeDiff);

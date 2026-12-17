@@ -55,8 +55,6 @@ public class SearchTimeoutMessage extends AbstractAntMessage implements AntBlock
 
     @Override
     public void setMessageBytes(byte[] messageContentBytes) throws AntException {
-        // TODO Auto-generated method stub
-
     }
 
     @Override

@@ -29,7 +29,7 @@ public class AntException extends RuntimeException {
      * Constructs a new {@link AntException}.
      *
      * @param message the message
-     * @param e the e
+     * @param e       the e
      */
     public AntException(String message, IOException e) {
         super(message, e);
@@ -59,7 +59,6 @@ public class AntException extends RuntimeException {
      *
      * @return the ant message.
      */
-    @SuppressWarnings("unused")
     public AntMessage getAntMessage() {
         return antMessage;
     }

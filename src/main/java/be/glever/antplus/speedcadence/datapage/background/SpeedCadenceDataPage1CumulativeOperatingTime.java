@@ -15,6 +15,7 @@ public class SpeedCadenceDataPage1CumulativeOperatingTime extends AbstractSpeedC
      * Data page number.
      */
     public static final byte PAGE_NR = 0x1;
+    @SuppressWarnings("unused")
     private static final Log LOG = Log.getLogger(SpeedCadenceDataPage1CumulativeOperatingTime.class);
 
     /**
@@ -27,7 +28,8 @@ public class SpeedCadenceDataPage1CumulativeOperatingTime extends AbstractSpeedC
     }
 
     /**
-     * How long the device has been operating for, since the last battery replacement
+     * How long the device has been operating for, since the last battery
+     * replacement
      * <p>
      * Unit: seconds
      * Rollover: 3355443s seconds
@@ -44,9 +46,9 @@ public class SpeedCadenceDataPage1CumulativeOperatingTime extends AbstractSpeedC
         return PAGE_NR;
     }
 
-
     @Override
     public String toString() {
-        return String.format("%s, {%s, CumulativeOperatingTime=%s (%s)}", getClass().getSimpleName(), super.getToString(), getCumulativeOperatingTime(), Duration.ofSeconds(getCumulativeOperatingTime()));
+        return String.format("%s, {%s, CumulativeOperatingTime=%s (%s)}", getClass().getSimpleName(),
+                super.getToString(), getCumulativeOperatingTime(), Duration.ofSeconds(getCumulativeOperatingTime()));
     }
 }
