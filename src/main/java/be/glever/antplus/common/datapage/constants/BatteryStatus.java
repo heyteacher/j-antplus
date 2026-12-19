@@ -58,4 +58,17 @@ public enum BatteryStatus {
         }
         throw new IllegalArgumentException("Unknown battery status type for value [" + value + "]");
     }
+
+    @Override
+    public String toString() {
+        return switch (value) {
+            case 1 -> "NEW";
+            case 2 -> "GOOD";
+            case 3 -> "OK";
+            case 4 -> "LOW";
+            case 5 -> "CRITICAL";
+            case 7 -> "INVALID";
+            default -> "UNKNOWN";
+        };
+    }
 }
