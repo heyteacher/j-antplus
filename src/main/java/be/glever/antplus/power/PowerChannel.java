@@ -11,9 +11,8 @@ import be.glever.ant.message.AntMessage;
 import be.glever.ant.message.channel.ChannelEventOrResponseMessage;
 import be.glever.ant.message.data.BroadcastDataMessage;
 import be.glever.ant.usb.AbstractAntUsbDevice;
-import be.glever.ant.util.ByteUtils;
 import be.glever.antplus.common.datapage.DataPage81ProductInformation;
-import be.glever.util.logging.Log;
+import be.glever.antplus.power.constants.PowerChannelPeriod;
 import reactor.core.publisher.Flux;
 
 import java.time.Duration;
@@ -31,26 +30,36 @@ public class PowerChannel extends AntChannel {
 	 * Default public network.
 	 */
 	public static final byte DEFAULT_PUBLIC_NETWORK = 0x00;
-	@SuppressWarnings("unused")
-	private static final Log LOG = Log.getLogger(PowerChannel.class);
-
-	/**
-	 * Foo
-	 * <p>
-	 * Allowed values:
-	 * 8182/32768 seconds (~4.04 Hz)
-	 */
-	public static final byte[] CHANNEL_PERIOD = ByteUtils.toUShort(8182);
 
 	private Flux<AntMessage> eventFlux;
 
 	/**
-	 * Pair with any (the first found) Power.
+	 * Pair with any (the first found) Power at 4Hz.
 	 *
 	 * @param device the device to pair with
 	 */
 	public PowerChannel(AbstractAntUsbDevice device) {
-		this(device, DEVICE_NUMBER_WILDCARD);
+		this(device, PowerChannelPeriod.PERIOD_4_HERTZ);
+	}
+
+	/**
+	 * Pair with a known device at 4Hz.
+	 *
+	 * @param device        the device to pair with
+	 * @param channelPeriod the channel period (4hz or 8hz)
+	 */
+	public PowerChannel(AbstractAntUsbDevice device, PowerChannelPeriod channelPeriod) {
+		this(device, DEVICE_NUMBER_WILDCARD, channelPeriod);
+	}
+
+	/**
+	 * Pair with a known device at 4Hz.
+	 *
+	 * @param device       the device to pair with
+	 * @param deviceNumber the device number
+	 */
+	public PowerChannel(AbstractAntUsbDevice device, Long deviceNumber) {
+		this(device, deviceNumber, PowerChannelPeriod.PERIOD_4_HERTZ);
 	}
 
 	/**
@@ -62,10 +71,11 @@ public class PowerChannel extends AntChannel {
 	 * number of the ANT channel parameter; ensure
 	 * that the device has a set serial number.
 	 *
-	 * @param device       the device to pair with
-	 * @param deviceNumber the device number
+	 * @param device        the device to pair with
+	 * @param deviceNumber  the device number
+	 * @param channelPeriod the channel period (4hz or 8hz)
 	 */
-	public PowerChannel(AbstractAntUsbDevice device, Long deviceNumber) {
+	public PowerChannel(AbstractAntUsbDevice device, Long deviceNumber, PowerChannelPeriod channelPeriod) {
 		setDeviceNumber(deviceNumber);
 		setChannelType(AntChannelType.BIDIRECTIONAL_SLAVE);
 		setNetwork(new AntChannelNetwork(DEFAULT_PUBLIC_NETWORK, AntNetworkKeys.ANT_PLUS_NETWORK_KEY));
@@ -75,7 +85,7 @@ public class PowerChannel extends AntChannel {
 						AntChannelTransmissionType.PAIRING_TRANSMISSION_TYPE,
 						AntPlusDeviceType.Power,
 						DataPage81ProductInformation.getDeviceNumberAsBytes(getDeviceNumber())));
-		setChannelPeriod(CHANNEL_PERIOD);
+		setChannelPeriod(channelPeriod.getValue());
 
 		device.openChannel(this).block(Duration.ofSeconds(10));
 	}

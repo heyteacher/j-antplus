@@ -8,6 +8,7 @@ import be.glever.ant.message.channel.ChannelEventResponseCode;
 import be.glever.ant.message.configuration.*;
 import be.glever.ant.message.control.OpenChannelMessage;
 import be.glever.ant.usb.AbstractAntUsbDevice;
+import be.glever.antplus.power.constants.PowerChannelPeriod;
 
 /**
  * ANT+ slave device handler for Power.
@@ -62,7 +63,7 @@ public class PowerSlave {
             throw new RuntimeException("Could set channelId");
         }
         ChannelPeriodMessage channelPeriodMessage = new ChannelPeriodMessage(channelNumber,
-                PowerChannel.CHANNEL_PERIOD);
+                PowerChannelPeriod.PERIOD_4_HERTZ.getValue());
         ChannelEventOrResponseMessage channelPeriodResponseMessage = (ChannelEventOrResponseMessage) abstractAntUsbDevice
                 .sendBlocking(channelPeriodMessage);
         if (channelPeriodResponseMessage.getResponseCode() != ChannelEventResponseCode.RESPONSE_NO_ERROR) {
