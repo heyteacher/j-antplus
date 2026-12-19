@@ -7,12 +7,9 @@
         </encoder>
     </appender>
     <logger name="be.glever" level="info" />
-    <logger name="be.glever.ant.usb.AntUsbWriter" level="info" />
-    <logger name="be.glever.ant.usb.AbstractAntUsbWriter" level="info" />
-    <logger name="be.glever.ant.usb.AntUsbReader" level="info" />
-    <logger name="be.glever.ant.usb.AbstractAntUsbReader" level="info" />
-    <logger name="be.glever.ant.usb.AntUsbDevice" level="info" />
-    <logger name="be.glever.ant.usb.AbstractAntUsbDevice" level="info" />
+    <logger name="be.glever.ant.usb.impl.AntUsbWriter" level="info" />
+    <logger name="be.glever.ant.usb.impl.AntUsbReader" level="info" />
+    <logger name="be.glever.ant.usb.impl.AntUsbDevice" level="info" />
     <logger name="be.glever.ant.message.AntMessageRegistry" level="info" />
     <!--
         <logger name="be.glever.antplus.hrm.HRMChannel" level="info"/>
