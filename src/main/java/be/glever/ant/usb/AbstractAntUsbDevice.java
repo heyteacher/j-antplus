@@ -262,11 +262,10 @@ abstract public class AbstractAntUsbDevice implements Closeable {
      *
      * @param requestMessage the message to send.
      * @return the response.
-     * @deprecated Best to combine sending through {@link #send(AntMessage)} and
-     *             listening on # instead.
      */
-    @Deprecated
     public AntMessage sendBlocking(AntBlockingMessage requestMessage) {
+        // TODO Best to combine sending through {@link #send(AntMessage)} and listening
+        // on # instead
         Flux<AntMessage> response = this.antMessageProcessor
                 .filter(responseMessage -> RequestMatcher.isMatchingResponse(requestMessage, responseMessage))
                 .concatMap(AbstractAntUsbDevice::mapToErrorIfRequired)
