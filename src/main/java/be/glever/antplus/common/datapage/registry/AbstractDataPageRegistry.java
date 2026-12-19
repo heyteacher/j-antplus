@@ -54,12 +54,12 @@ public abstract class AbstractDataPageRegistry {
      */
     public AbstractAntPlusDataPage constructDataPage(byte[] payLoadBytes) {
         byte pageNumber = payLoadBytes[0];
-        AbstractAntPlusDataPage dataPage = registry.get(pageNumber).apply(payLoadBytes);
-        if (dataPage == null) {
-            LOG.info(() -> format("Data page number  0x%02X not yet supported", pageNumber));
+        if (!registry.containsKey(pageNumber)) {
+            LOG.warn(() -> format("Data page 0x%02X not yet supported", pageNumber));
             return null;
         }
-        LOG.debug(() -> format("Data page %s number 0x%02X ", dataPage.getClass().getSimpleName(),
+        AbstractAntPlusDataPage dataPage = registry.get(pageNumber).apply(payLoadBytes);
+        LOG.debug(() -> format("Data page %s 0x%02X", dataPage.getClass().getSimpleName(),
                 dataPage.getPageNumber()));
         return dataPage;
     }
