@@ -31,7 +31,7 @@ public class DataPage82BatteryStatus extends AbstractAntPlusDataPage {
      * @return the battery identifier.
      */
     public int getBatteryIdentifier() {
-        return (getDataPageBytes()[2]>> 4) & 0b00000111;
+        return (getDataPageBytes()[2] >> 4) & 0b00000111;
     }
 
     /**
@@ -60,5 +60,13 @@ public class DataPage82BatteryStatus extends AbstractAntPlusDataPage {
      */
     public byte getFractionalBatteryVoltage() {
         return getDataPageBytes()[6];
+    }
+
+    @Override
+    public String toString() {
+        return String.format(
+                "page 0x%02X batteryIdentifier %d numberOfBatteries %d batteryStatus %s fractionalBatteryVoltage %d",
+                PAGE_NR, getBatteryIdentifier(), getNumberOfBatteries(), getBatteryStatus(),
+                getFractionalBatteryVoltage());
     }
 }

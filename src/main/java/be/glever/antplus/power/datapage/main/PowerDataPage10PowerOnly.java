@@ -1,7 +1,7 @@
 package be.glever.antplus.power.datapage.main;
 
 import be.glever.ant.util.ByteUtils;
-import be.glever.antplus.power.PedalPower;
+import be.glever.antplus.power.PedalPowerDistribution;
 import be.glever.antplus.power.datapage.AbstractPowerDataPage;
 import be.glever.util.logging.Log;
 
@@ -43,7 +43,7 @@ public class PowerDataPage10PowerOnly extends AbstractPowerDataPage {
      *
      * @return the pedal power distribution.
      */
-    public PedalPower getPedalPowerDistribution() {
+    public PedalPowerDistribution getPedalPowerDistribution() {
         int pedalPower = getPageSpecificBytes()[1];
         if (pedalPower == -1) {
             LOG.error(() -> "Invalid pedal power distribution");
@@ -51,13 +51,14 @@ public class PowerDataPage10PowerOnly extends AbstractPowerDataPage {
 
         boolean zeroIsLeft = ByteUtils.hasBitSet(pedalPower, 7);
         int powerPercentage = pedalPower & 0b01111111;
-        return new PedalPower(zeroIsLeft, powerPercentage);
+        return new PedalPowerDistribution(zeroIsLeft, powerPercentage);
     }
 
     /**
      * Crank cadence. 255 if unavailable
      * Unit: RPM
      * Range: 0 - 254 RPM
+     * 
      * @return the instantaneous cadence.
      */
     public int getInstantaneousCadence() {
@@ -67,6 +68,7 @@ public class PowerDataPage10PowerOnly extends AbstractPowerDataPage {
     /**
      * Rollower: 65.536 kW
      * Unit: Watt
+     * 
      * @return the accumulated power.
      */
     public double getAccumulatedPower() {
@@ -77,6 +79,7 @@ public class PowerDataPage10PowerOnly extends AbstractPowerDataPage {
     /**
      * Range: 0 - 65.535 kW
      * Unit: Watt
+     * 
      * @return the instantaneous power.
      */
     public double getInstantaneousPower() {
@@ -87,5 +90,13 @@ public class PowerDataPage10PowerOnly extends AbstractPowerDataPage {
     @Override
     public byte getPageNumber() {
         return PAGE_NR;
+    }
+
+    @Override
+    public String toString() {
+        return String.format(
+                "page 0x%02X PowerDataPage10PowerOnly pedalPowerDistribution (%s) instantaneousCadence %d accumulatedPower %f instantaneousPower %f",
+                PAGE_NR, getPedalPowerDistribution(), getInstantaneousCadence(),
+                getAccumulatedPower(), getInstantaneousPower());
     }
 }

@@ -1,19 +1,19 @@
 package be.glever.antplus.power;
 
 /**
- * Pedal Power.
+ * Pedal Power Distribution.
  */
-public class PedalPower {
+public class PedalPowerDistribution {
     private int percentage;
     private final boolean zeroIsLeft;
 
     /**
-     * Constructs a new {@link PedalPower}.
+     * Constructs a new {@link PedalPowerDistribution}.
      *
      * @param zeroIsLeft the zero is left
      * @param percentage the percentage
      */
-    public PedalPower(boolean zeroIsLeft, int percentage) {
+    public PedalPowerDistribution(boolean zeroIsLeft, int percentage) {
         this.zeroIsLeft = zeroIsLeft;
         this.percentage = percentage;
     }
@@ -43,5 +43,10 @@ public class PedalPower {
      */
     public boolean getZeroIsLeft() {
         return zeroIsLeft;
+    }
+
+    @Override
+    public String toString() {
+        return String.format("percentage %d zeroIsLeft %b", percentage, zeroIsLeft);
     }
 }

@@ -27,6 +27,7 @@ public class DataPage81ProductInformation extends AbstractAntPlusDataPage {
 
     /**
      * Gets the device number, the upper 16 bits of the 4-byte serial number
+     * 
      * @return the device number
      */
     public long getDeviceNumber() {
@@ -35,14 +36,16 @@ public class DataPage81ProductInformation extends AbstractAntPlusDataPage {
 
     /**
      * Gets the device number hexadecimal string representation
+     * 
      * @return the device number hexadecimal string representation
      */
     public String getDeviceNumberAsString() {
-        return ByteUtils.hexString(super.dataPageSubArray(6, 8)).replace("-","");
+        return ByteUtils.hexString(super.dataPageSubArray(6, 8)).replace("-", "");
     }
 
     /**
      * Gets the main software revision
+     * 
      * @return the main software revision
      */
     public byte getMainSwRevision() {
@@ -51,6 +54,7 @@ public class DataPage81ProductInformation extends AbstractAntPlusDataPage {
 
     /**
      * Gets the supplemental software revision
+     * 
      * @return the supplemental software revision
      */
     public byte getSupplementalSwRevision() {
@@ -59,14 +63,21 @@ public class DataPage81ProductInformation extends AbstractAntPlusDataPage {
 
     /**
      * Gets a device number in 2 bytes
+     * 
      * @param deviceNumber the device number to convert
      * @return the byte array of 2 bytes
      */
-    @SuppressWarnings("unused")
     public static byte[] getDeviceNumberAsBytes(long deviceNumber) {
         return new byte[] {
-                (byte)  deviceNumber,
-                (byte) ( deviceNumber >> 8)
+                (byte) deviceNumber,
+                (byte) (deviceNumber >> 8)
         };
+    }
+
+    @Override
+    public String toString() {
+        return String.format(
+                "page 0x%02X deviceNumber %s, swRevisionMain %d swRevisionSupplemental %d ",
+                PAGE_NR, getDeviceNumberAsString(), getMainSwRevision(), getSupplementalSwRevision());
     }
 }

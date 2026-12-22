@@ -10,7 +10,6 @@ import be.glever.antplus.power.datapage.AbstractPowerDataPage;
  */
 public class PowerDataPage11WheelTorque extends AbstractPowerDataPage {
 
-
     /**
      * Data page number.
      */
@@ -36,6 +35,7 @@ public class PowerDataPage11WheelTorque extends AbstractPowerDataPage {
 
     /**
      * Rollover: 256
+     * 
      * @return the wheel revolutions.
      */
     public int getWheelRevolutions() {
@@ -46,6 +46,7 @@ public class PowerDataPage11WheelTorque extends AbstractPowerDataPage {
      * Instantaneous wheel cadence. 255 if unavailable
      * Unit: RPM
      * Range: 0 - 254 RPM
+     * 
      * @return the instantaneous cadence.
      */
     public int getInstantaneousCadence() {
@@ -55,6 +56,7 @@ public class PowerDataPage11WheelTorque extends AbstractPowerDataPage {
     /**
      * Rollower: 32s
      * Unit: 1/2048s
+     * 
      * @return the wheel period.
      */
     public double getWheelPeriod() {
@@ -65,6 +67,7 @@ public class PowerDataPage11WheelTorque extends AbstractPowerDataPage {
     /**
      * Rollover: 2048Nm
      * Unit: 1/32Nm
+     * 
      * @return the accumulated torque.
      */
     public double getAccumulatedTorque() {
@@ -75,5 +78,13 @@ public class PowerDataPage11WheelTorque extends AbstractPowerDataPage {
     @Override
     public byte getPageNumber() {
         return PAGE_NR;
+    }
+
+    @Override
+    public String toString() {
+        return String.format(
+                "page 0x%02X WheelTorque wheelRevolutions %d instantaneousCadence %d wheelPeriod %.2f accumulatedTorque %.2f",
+                PAGE_NR, getWheelRevolutions(), getInstantaneousCadence(), getWheelPeriod(),
+                getAccumulatedTorque());
     }
 }

@@ -10,7 +10,6 @@ import be.glever.antplus.power.datapage.AbstractPowerDataPage;
  */
 public class PowerDataPage20CrankTorqueFrequency extends AbstractPowerDataPage {
 
-
     /**
      * Data page number.
      */
@@ -39,6 +38,7 @@ public class PowerDataPage20CrankTorqueFrequency extends AbstractPowerDataPage {
      * <p>
      * Unit: 1/10 Nm/Hz
      * Range: 100-256
+     * 
      * @return the slope.
      */
     public int getSlope() {
@@ -50,6 +50,7 @@ public class PowerDataPage20CrankTorqueFrequency extends AbstractPowerDataPage {
      * <p>
      * Unit: 1/2000s
      * Rollover: 32.7
+     * 
      * @return the time stamp.
      */
     public double getTimeStamp() {
@@ -59,6 +60,7 @@ public class PowerDataPage20CrankTorqueFrequency extends AbstractPowerDataPage {
 
     /**
      * 65536 ticks
+     * 
      * @return the torque ticks stamp.
      */
     public double torqueTicksStamp() {
@@ -68,5 +70,15 @@ public class PowerDataPage20CrankTorqueFrequency extends AbstractPowerDataPage {
     @Override
     public byte getPageNumber() {
         return PAGE_NR;
+    }
+
+    @Override
+    public String toString() {
+        return String.format(
+                "page 0x%02X CrankTorqueFrequency slope %d timeStamp %d torqueTicksStamp %d",
+                getPageNumber(),
+                getSlope(),
+                getTimeStamp(),
+                torqueTicksStamp());
     }
 }

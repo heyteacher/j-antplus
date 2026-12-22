@@ -35,6 +35,7 @@ public class PowerDataPage12CrankTorque extends AbstractPowerDataPage {
 
     /**
      * Rollover: 256
+     * 
      * @return the crank revolutions.
      */
     public int getCrankRevolutions() {
@@ -45,6 +46,7 @@ public class PowerDataPage12CrankTorque extends AbstractPowerDataPage {
      * Instantaneous crank cadence. 255 if unavailable
      * Unit: RPM
      * Range: 0 - 254 RPM
+     * 
      * @return the instantaneous cadence.
      */
     public int getInstantaneousCadence() {
@@ -54,6 +56,7 @@ public class PowerDataPage12CrankTorque extends AbstractPowerDataPage {
     /**
      * Rollower: 32s
      * Unit: 1/2048s
+     * 
      * @return the crank period.
      */
     public double getCrankPeriod() {
@@ -64,6 +67,7 @@ public class PowerDataPage12CrankTorque extends AbstractPowerDataPage {
     /**
      * Rollover: 2048Nm
      * Unit: 1/32Nm
+     * 
      * @return the accumulated torque.
      */
     public double getAccumulatedTorque() {
@@ -74,5 +78,13 @@ public class PowerDataPage12CrankTorque extends AbstractPowerDataPage {
     @Override
     public byte getPageNumber() {
         return PAGE_NR;
+    }
+
+    @Override
+    public String toString() {
+        return String.format(
+                "page 0x%02X CrankTorque crankRevolutions %d instantaneousCadence %d crankPeriod %.1f accumulatedTorque %.1f",
+                PAGE_NR, getCrankRevolutions(), getInstantaneousCadence(), getCrankPeriod(),
+                getAccumulatedTorque());
     }
 }

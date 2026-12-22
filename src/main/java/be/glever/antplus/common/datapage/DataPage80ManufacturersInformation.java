@@ -23,7 +23,6 @@ public class DataPage80ManufacturersInformation extends AbstractAntPlusDataPage 
         return PAGE_NR;
     }
 
-
     /**
      * Returns the hw revision.
      *
@@ -49,5 +48,12 @@ public class DataPage80ManufacturersInformation extends AbstractAntPlusDataPage 
      */
     public byte[] getModelNumber() {
         return super.dataPageSubArray(6, 8);
+    }
+
+    @Override
+    public String toString() {
+        return String.format(
+                "page 0x%02X ManufacturersInformation hwRevision %d manufacturerId %s modelNumber %s",
+                PAGE_NR, getHwRevision(), getManufacturerId(), getModelNumber());
     }
 }

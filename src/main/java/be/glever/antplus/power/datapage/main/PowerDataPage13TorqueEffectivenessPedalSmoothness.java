@@ -9,7 +9,6 @@ import be.glever.antplus.power.datapage.AbstractPowerDataPage;
  */
 public class PowerDataPage13TorqueEffectivenessPedalSmoothness extends AbstractPowerDataPage {
 
-
     /**
      * Data page number.
      */
@@ -38,6 +37,7 @@ public class PowerDataPage13TorqueEffectivenessPedalSmoothness extends AbstractP
      * <p>
      * Unit: 0.5%
      * Range: 0-100%
+     * 
      * @return the left torque effectiveness.
      */
     public int getLeftTorqueEffectiveness() {
@@ -49,6 +49,7 @@ public class PowerDataPage13TorqueEffectivenessPedalSmoothness extends AbstractP
      * <p>
      * Unit: 0.5%
      * Range: 0-100%
+     * 
      * @return the right torque effectiveness.
      */
     public int getRightTorqueEffectiveness() {
@@ -60,6 +61,7 @@ public class PowerDataPage13TorqueEffectivenessPedalSmoothness extends AbstractP
      * <p>
      * Unit: 0.5%
      * Range: 0-100%
+     * 
      * @return the left pedal smoothness.
      */
     public int getLeftPedalSmoothness() {
@@ -74,6 +76,7 @@ public class PowerDataPage13TorqueEffectivenessPedalSmoothness extends AbstractP
      * <p>
      * Unit: 0.5%
      * Range: 0-100%
+     * 
      * @return the right pedal smoothness.
      */
     public int getRightPedalSmoothness() {
@@ -85,6 +88,7 @@ public class PowerDataPage13TorqueEffectivenessPedalSmoothness extends AbstractP
      * <p>
      * Unit: 0.5%
      * Range: 0-100%
+     * 
      * @return the combined pedal smoothness.
      */
     public int getCombinedPedalSmoothness() {
@@ -97,5 +101,13 @@ public class PowerDataPage13TorqueEffectivenessPedalSmoothness extends AbstractP
     @Override
     public byte getPageNumber() {
         return PAGE_NR;
+    }
+
+    @Override
+    public String toString() {
+        return String.format(
+                "page 0x%02X TorqueEffectivenessPedalSmoothness leftTorqueEffectiveness %d rightTorqueEffectiveness %d leftPedalSmoothness %d rightPedalSmoothness %d combinedPedalSmoothness %d",
+                PAGE_NR, getLeftTorqueEffectiveness(), getRightTorqueEffectiveness(),
+                getLeftPedalSmoothness(), getRightPedalSmoothness(), getCombinedPedalSmoothness());
     }
 }
