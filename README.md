@@ -18,15 +18,20 @@ Java Library for speaking with ANT / ANT+ devices through a USB dongle.
       - [PowerDataPage10PowerOnly (0x10)](#powerdatapage10poweronly-0x10)
       - [PowerDataPage13TorqueEffectivenessPedalSmoothness (0x13)](#powerdatapage13torqueeffectivenesspedalsmoothness-0x13)
       - [PowerDataSubPage01CrankParameters* (0x01)](#powerdatasubpage01crankparameters-0x01)
-      - [PowerDataSubPage254AdvancedCapabilities2 (0xFE)](#powerdatasubpage254advancedcapabilities2-0xfe)
-      - [DataPage82BatteryStatus (0x52)](#datapage82batterystatus-0x52)
+      - [DataPage52BatteryStatus (0x52)](#datapage52batterystatus-0x52)
+    - [Bicycle Power profile - IAV Cycling Dynamics](#bicycle-power-profile---iav-cycling-dynamics)
+      - [PowerDataSubPageFEAdvancedCapabilities2 (0xFE)](#powerdatasubpagefeadvancedcapabilities2-0xfe)
+      - [PowerDataPageE0RightForceAngle (0xE0)](#powerdatapagee0rightforceangle-0xe0)
+      - [PowerDataPageE1LeftForceAngle (0xE1)](#powerdatapagee1leftforceangle-0xe1)
+      - [PowerDataPageE2PedalPosition (0xE2)](#powerdatapagee2pedalposition-0xe2)
+      - [PowerDataPage14TorqueBarycenter (0x14)](#powerdatapage14torquebarycenter-0x14)
     - [Heart Rate profile](#heart-rate-profile)
-      - [HrmDataPage0Default (0x00)](#hrmdatapage0default-0x00)
-      - [HrmDataPage7BatteryStatus (0x07)](#hrmdatapage7batterystatus-0x07)
+      - [HrmDataPage00Default (0x00)](#hrmdatapage00default-0x00)
+      - [HrmDataPage07BatteryStatus (0x07)](#hrmdatapage07batterystatus-0x07)
     - [Bicycle Speed and Cadence profile](#bicycle-speed-and-cadence-profile)
       - [Cadence sensor](#cadence-sensor)
-        - [SpeedCadenceDataPage0Default (0x00)](#speedcadencedatapage0default-0x00)
-        - [SpeedCadenceDataPage4BatteryStatus (0x04)](#speedcadencedatapage4batterystatus-0x04)
+        - [SpeedCadenceDataPage00Default (0x00)](#speedcadencedatapage00default-0x00)
+        - [SpeedCadenceDataPage04BatteryStatus (0x04)](#speedcadencedatapage04batterystatus-0x04)
       - [Speed sensor](#speed-sensor)
       - [Combined speed and cadence sensor](#combined-speed-and-cadence-sensor)
     - [Fitness Equipment Control (FE-C) profile](#fitness-equipment-control-fe-c-profile)
@@ -77,9 +82,15 @@ Check out `PowerTest_Main` under `src/test`
 - *Crank Length* mm
 
 > [!IMPORTANT]
-> received after sending `DataPage70Request` (`0x46`) page `0x02` sub page `0x01`
+> received after sending `DataPage46Request` (`0x46`) page `0x02` sub page `0x01`
 
-#### **PowerDataSubPage254AdvancedCapabilities2** (`0xFE`)
+#### **DataPage52BatteryStatus** (`0x52`)
+
+- *Battery Status*: `NEW`, `GOOD`, `OK`, `LOW`, `CRITICAL`, `INVALID`
+
+### Bicycle Power profile - IAV Cycling Dynamics
+
+#### **PowerDataSubPageFEAdvancedCapabilities2** (`0xFE`)
 
 - *4 Hz Transmission* enabled / supported
 - *8 Hz Transmission* enabled / supported
@@ -89,11 +100,48 @@ Check out `PowerTest_Main` under `src/test`
 - *Torque Barycenter* enabled / supported
 
 > [!IMPORTANT]
-received after sending `DataPage70Request` (`0x46`) page `0x02` sub age `0xFE`
+> received after sending `DataPage46Request` (`0x46`) page `0x02` sub age `0xFE`
 
-#### **DataPage82BatteryStatus** (`0x52`)
+#### **PowerDataPageE0RightForceAngle** (`0xE0`)
 
-- *Battery Status*: `NEW`, `GOOD`, `OK`, `LOW`, `CRITICAL`, `INVALID`
+- *Start Angle* deg
+- *Stop Angle* deg
+- *Peak Start Angle* deg
+- *Peak Stop Angle* deg
+- *Average Torgue* Nm
+
+> [!IMPORTANT]
+> received only if *Power Phase* is supported and enabled`
+
+#### **PowerDataPageE1LeftForceAngle** (`0xE1`)
+
+- *Start Angle* deg
+- *Stop Angle* deg
+- *Peak Start Angle* deg
+- *Peak Stop Angle* deg
+- *Average Torgue* Nm
+
+> [!IMPORTANT]
+> received only if *Power Phase* is supported and enabled
+
+#### **PowerDataPageE2PedalPosition** (`0xE2`)
+
+- *Rider Position*: `SEATED`, `TRANSITION_TO_SEATED`, `STANDING`, `TRANSITION_TO_STRANDING`
+- *Right PCO* mm
+- *Left PCO* mm
+- *Cadence* rpm
+
+> [!IMPORTANT]
+> *Rider Position* is received only if *Rider Position* is supported and enabled
+> *Right PCO*, *Left PCO*, *Cadence* is received only if *PCO*  are supported and enabled
+> `PCO` : Platform Center Offset
+
+#### **PowerDataPage14TorqueBarycenter** (`0x14`)
+
+- *Torque Barycenter Angle* deg
+
+> [!IMPORTANT]
+> received only if *Torque Barycenter* is supported and enabled
 
 ### **Heart Rate profile**
 
@@ -107,11 +155,11 @@ Tested with:
 
 Check out `HrmTest_Main` under `src/test`
 
-#### **HrmDataPage0Default** (`0x00`)
+#### **HrmDataPage00Default** (`0x00`)
   
 - *Computed Heart Rate* BPM
 
-#### **HrmDataPage7BatteryStatus** (`0x07`)
+#### **HrmDataPage07BatteryStatus** (`0x07`)
   
 - *Battery Status*: `NEW`, `GOOD`, `OK`, `LOW`, `CRITICAL`, `INVALID`
 
@@ -131,11 +179,11 @@ The sensor only measures the number of crank revolutions, the actual cadence has
 
 Check out `CadenceTest_Main` under `src/test`
 
-##### **SpeedCadenceDataPage0Default** (`0x00`)
+##### **SpeedCadenceDataPage00Default** (`0x00`)
 
 - *Instantaneous Cadence* RPM calculated from `cumulativeRevolutions` and `eventTime`
   
-##### **SpeedCadenceDataPage4BatteryStatus** (`0x04`)
+##### **SpeedCadenceDataPage04BatteryStatus** (`0x04`)
   
 - *Battery Status*: `NEW`, `GOOD`, `OK`, `LOW`, `CRITICAL`, `INVALID`
 
