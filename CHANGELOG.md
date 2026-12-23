@@ -2,6 +2,35 @@
 
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
+## [j-antplus-0.5.0] - 2026-12-23
+
+### 🚀 Features [0.5.0]
+
+- Manage 8 Hz transmission in power channel ([d78a37a](http://github.com/heyteacher/j-antplus/commit/d78a37a2baf3a2cf7b267a168178ca892270c857)) by **heyteacher**
+- Add IAV Cycling Dynamics (`Power Phase`, `PCO`, `Ride Position` and `Torque Barycenter`) for pedal power profile ([86db3be](http://github.com/heyteacher/j-antplus/commit/86db3be97f72eb339bb525d495daf09a5b13153c)) by **heyteacher**
+
+### 🐛 Bug Fixes [0.5.0]
+
+- Checked if registry contains page number before create page avoiding null pointer exception ([a87da6b](http://github.com/heyteacher/j-antplus/commit/a87da6b86be8951bc2d57db0bfed925c0dac10b1)) by **heyteacher**
+- Corrected logic for setting values of advanced capabilities ([5537df5](http://github.com/heyteacher/j-antplus/commit/5537df5825a4b3a74a12f017aeafbbfae8745b7d)) by **heyteacher**
+- Corrected  combined  and  separated pedal smoothness and set return types to integer in `0x13 Torque Effectiveness Pedal Smoothness` page ([e79ff11](http://github.com/heyteacher/j-antplus/commit/e79ff1176664c757d345ba8b5b25ebe8526cbf59)) by **heyteacher**
+
+### 🚜 Refactor [0.5.0]
+
+- Add `toString` to `BatteryStatus` enum ([a7f804f](http://github.com/heyteacher/j-antplus/commit/a7f804fa331ee86c7ab5996a68b39099da15d466)) by **heyteacher**
+- Add `toString` to datapages and rename `PedalPower` in `PedalPowerDistribution` ([f03b00f](http://github.com/heyteacher/j-antplus/commit/f03b00f2bc7051a89c93edb247dde1708d23f81b)) by **heyteacher**
+- Renamed `PowerChannelPeriod` entries removing underscores ([231b4e5](http://github.com/heyteacher/j-antplus/commit/231b4e5d38ade94fcbc66b5b45af6d0abde79383)) by **heyteacher**
+- Uniform data page name with format `<Profile>DataPage<HexNumber><Description>` ([db803e8](http://github.com/heyteacher/j-antplus/commit/db803e8fe70f97890b8d3a99bf72a74eb79daaa0)) by **heyteacher**
+
+### 📚 Documentation [0.5.0]
+
+- Update README with IAV cycling dynamics and fix data page naming ([5f55a00](http://github.com/heyteacher/j-antplus/commit/5f55a008f363c33c5a802e8cb38ed4ff42e52832)) by **heyteacher**
+
+### ⚙️ Miscellaneous Tasks [0.5.0]
+
+- Convert `sendBlock` deprecation to TODO ([9e68bac](http://github.com/heyteacher/j-antplus/commit/9e68bacf86e05673293bd7cf157761cc21e87058)) by **heyteacher**
+- Corrected logger name in `logback.xml` ([a61eac3](http://github.com/heyteacher/j-antplus/commit/a61eac3b79c8383bcbc928f50a356ab470064dd9)) by **heyteacher**
+
 ## [j-antplus-0.4.2] - 2026-12-17
 
 ### 🛠️ Build [0.4.2]
