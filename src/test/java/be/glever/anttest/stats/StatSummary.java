@@ -1,15 +1,15 @@
 package be.glever.anttest.stats;
 
-import be.glever.antplus.hrm.datapage.main.HrmDataPage4PreviousHeartBeatEvent;
+import be.glever.antplus.hrm.datapage.main.HrmDataPage04PreviousHeartBeatEvent;
 
 public class StatSummary {
-    private HrmDataPage4PreviousHeartBeatEvent currentBeat;
+    private HrmDataPage04PreviousHeartBeatEvent currentBeat;
     private double meanRr;
     private double stdDevRr;
     private double rmssd;
     private double meanHeartRate;
 
-    public void setLastHeartBeat(HrmDataPage4PreviousHeartBeatEvent hrmDataPage4PreviousHeartBeatEvent) {
+    public void setLastHeartBeat(HrmDataPage04PreviousHeartBeatEvent hrmDataPage4PreviousHeartBeatEvent) {
 
         this.currentBeat = hrmDataPage4PreviousHeartBeatEvent;
     }
@@ -18,7 +18,6 @@ public class StatSummary {
         this.meanRr = meanRr;
     }
 
-
     public void setStdDevRr(double stdDevRr) {
         this.stdDevRr = stdDevRr;
     }
@@ -26,7 +25,7 @@ public class StatSummary {
     @Override
     public String toString() {
         return "StatSummary{" +
-//                "currentBeat=" + currentBeat +
+        // "currentBeat=" + currentBeat +
                 ", delta=" + (currentBeat.getHeartBeatEventTime() - currentBeat.getPreviousHeartBeatEventTime()) +
                 ", meanHr=" + meanHeartRate +
                 ", meanRr=" + meanRr +

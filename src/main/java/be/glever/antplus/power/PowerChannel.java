@@ -11,7 +11,7 @@ import be.glever.ant.message.AntMessage;
 import be.glever.ant.message.channel.ChannelEventOrResponseMessage;
 import be.glever.ant.message.data.BroadcastDataMessage;
 import be.glever.ant.usb.AbstractAntUsbDevice;
-import be.glever.antplus.common.datapage.DataPage81ProductInformation;
+import be.glever.antplus.common.datapage.DataPage51ProductInformation;
 import be.glever.antplus.power.constants.PowerChannelPeriod;
 import reactor.core.publisher.Flux;
 
@@ -84,7 +84,7 @@ public class PowerChannel extends AntChannel {
 				new AntChannelId(
 						AntChannelTransmissionType.PAIRING_TRANSMISSION_TYPE,
 						AntPlusDeviceType.Power,
-						DataPage81ProductInformation.getDeviceNumberAsBytes(getDeviceNumber())));
+						DataPage51ProductInformation.getDeviceNumberAsBytes(getDeviceNumber())));
 		setChannelPeriod(channelPeriod.getValue());
 
 		device.openChannel(this).block(Duration.ofSeconds(10));

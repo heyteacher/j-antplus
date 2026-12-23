@@ -16,7 +16,7 @@ public class PowerDataPage02GetSetParameters extends AbstractAntPlusDataPage {
     /**
      * Data page number.
      */
-    public static final byte PAGE_NR = 2;
+    public static final byte PAGE_NR = 0x02;
 
     /**
      * Get parameters page for a specific subpage.

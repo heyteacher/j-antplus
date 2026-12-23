@@ -6,11 +6,11 @@ import be.glever.ant.usb.AntUsbDeviceFactory;
 import be.glever.ant.usb.impl.AntUsbDevice;
 import be.glever.ant.util.ByteUtils;
 import be.glever.antplus.common.datapage.AbstractAntPlusDataPage;
-import be.glever.antplus.common.datapage.DataPage78MultiComponentSystemManufacturersInformation;
+import be.glever.antplus.common.datapage.DataPage4EMultiComponentSystemManufacturersInformation;
 import be.glever.antplus.speedcadence.CadenceChannel;
 import be.glever.antplus.speedcadence.datapage.AbstractSpeedCadenceDataPage;
 import be.glever.antplus.speedcadence.datapage.SpeedCadenceDataPageRegistry;
-import be.glever.antplus.speedcadence.datapage.main.SpeedCadenceDataPage5Motion;
+import be.glever.antplus.speedcadence.datapage.main.SpeedCadenceDataPage05Motion;
 import be.glever.util.logging.Log;
 
 import java.io.IOException;
@@ -47,7 +47,7 @@ public class CadenceTest_Main {
             AbstractAntPlusDataPage dataPage = registry.constructDataPage(payLoad);
 
             // LOG.debug(() -> "Received datapage " + dataPage.toString());
-            if (dataPage instanceof DataPage78MultiComponentSystemManufacturersInformation infoPage) {
+            if (dataPage instanceof DataPage4EMultiComponentSystemManufacturersInformation infoPage) {
                 LOG.info(() -> String.format(
                         "Manufacturer id %s Model Number %s",
                         ByteUtils.hexString(infoPage.getManufacturerId()),
@@ -57,8 +57,8 @@ public class CadenceTest_Main {
                 calcCadence((AbstractSpeedCadenceDataPage) dataPage);
 
             }
-            if (dataPage instanceof SpeedCadenceDataPage5Motion) {
-                System.out.println("The crank is moving? " + ((SpeedCadenceDataPage5Motion) dataPage).isMoving());
+            if (dataPage instanceof SpeedCadenceDataPage05Motion) {
+                System.out.println("The crank is moving? " + ((SpeedCadenceDataPage05Motion) dataPage).isMoving());
             }
         }
         // else {

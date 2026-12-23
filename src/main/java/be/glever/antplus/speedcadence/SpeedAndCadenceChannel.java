@@ -12,7 +12,7 @@ import be.glever.ant.message.channel.ChannelEventOrResponseMessage;
 import be.glever.ant.message.data.BroadcastDataMessage;
 import be.glever.ant.usb.AbstractAntUsbDevice;
 import be.glever.ant.util.ByteUtils;
-import be.glever.antplus.common.datapage.DataPage81ProductInformation;
+import be.glever.antplus.common.datapage.DataPage51ProductInformation;
 import be.glever.util.logging.Log;
 import reactor.core.publisher.Flux;
 
@@ -53,7 +53,6 @@ public class SpeedAndCadenceChannel extends AntChannel {
 	 *
 	 * @param device the device to pair with
 	 */
-	@SuppressWarnings("unused")
 	public SpeedAndCadenceChannel(AbstractAntUsbDevice device) {
 		this(device, DEVICE_NUMBER_WILDCARD);
 	}
@@ -78,7 +77,7 @@ public class SpeedAndCadenceChannel extends AntChannel {
 		setChannelId(new AntChannelId(
 				AntChannelTransmissionType.PAIRING_TRANSMISSION_TYPE,
 				AntPlusDeviceType.SpeedCadence,
-				DataPage81ProductInformation.getDeviceNumberAsBytes(getDeviceNumber())));
+				DataPage51ProductInformation.getDeviceNumberAsBytes(getDeviceNumber())));
 		setChannelPeriod(CHANNEL_PERIOD);
 
 		device.openChannel(this).block(Duration.ofSeconds(10));

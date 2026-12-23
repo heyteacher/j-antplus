@@ -10,7 +10,7 @@ public class PowerDataPage14TorqueBarycenter extends AbstractPowerDataPage {
     /**
      * Data page number.
      */
-    public static final byte PAGE_NR = (byte) 0x14;
+    public static final byte PAGE_NR = 0x14;
 
     /**
      * Constructs a new {@link PowerDataPage14TorqueBarycenter}.

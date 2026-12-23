@@ -8,7 +8,7 @@ import be.glever.antplus.common.datapage.AbstractAntPlusDataPage;
 import be.glever.antplus.speedcadence.CadenceChannel;
 import be.glever.antplus.speedcadence.SpeedChannel;
 import be.glever.antplus.speedcadence.datapage.SpeedCadenceDataPageRegistry;
-import be.glever.antplus.speedcadence.datapage.main.SpeedCadenceDataPage5Motion;
+import be.glever.antplus.speedcadence.datapage.main.SpeedCadenceDataPage05Motion;
 import be.glever.util.logging.Log;
 
 import java.io.IOException;
@@ -51,18 +51,18 @@ public class SpeedCadenceTest_Main {
             removeToggleBit(payLoad);
             AbstractAntPlusDataPage dataPage = registry.constructDataPage(payLoad);
 
-            //LOG.debug(() -> "Received datapage " + dataPage.toString());
-            if (dataPage instanceof SpeedCadenceDataPage5Motion) {
-                calcSpeedDistance((SpeedCadenceDataPage5Motion) dataPage);
-                calcCadence((SpeedCadenceDataPage5Motion) dataPage);
+            // LOG.debug(() -> "Received datapage " + dataPage.toString());
+            if (dataPage instanceof SpeedCadenceDataPage05Motion) {
+                calcSpeedDistance((SpeedCadenceDataPage05Motion) dataPage);
+                calcCadence((SpeedCadenceDataPage05Motion) dataPage);
             }
         }
-        //else {
-            //LOG.warn(()->format("Ignoring message  %s", antMessage));
-        //}
+        // else {
+        // LOG.warn(()->format("Ignoring message %s", antMessage));
+        // }
     }
 
-    private void calcSpeedDistance(SpeedCadenceDataPage5Motion dataPage) {
+    private void calcSpeedDistance(SpeedCadenceDataPage05Motion dataPage) {
         int curRevCount = dataPage.getCumulativeRevolutions();
 
         if (firstSpeedRevCount == 0)
@@ -77,15 +77,16 @@ public class SpeedCadenceTest_Main {
         boolean isMoving = dataPage.isMoving();
 
         // Can only calculate speed, if we've actually moved yet
-        double speed = (prevSpeedEventTime == 0) ? 0 : calculateSpeed(circumference, prevSpeedRevCount, curRevCount, prevSpeedEventTime, speedEventTime);
+        double speed = (prevSpeedEventTime == 0) ? 0
+                : calculateSpeed(circumference, prevSpeedRevCount, curRevCount, prevSpeedEventTime, speedEventTime);
         double kmhSpeed = speed * 3.6;
         double travelledDistance = calculateDistance(circumference, curRevCount, firstSpeedRevCount);
 
-       LOG.info(() -> (String.format(
-               "The bike is currently moving %s, speed %s km/h and travelled %s m.  ",
-               isMoving ,
-               kmhSpeed,
-               travelledDistance )));
+        LOG.info(() -> (String.format(
+                "The bike is currently moving %s, speed %s km/h and travelled %s m.  ",
+                isMoving,
+                kmhSpeed,
+                travelledDistance)));
 
         prevSpeedRevCount = curRevCount;
         prevSpeedEventTime = speedEventTime;
@@ -95,13 +96,14 @@ public class SpeedCadenceTest_Main {
      * Calculate the speed in m/s from a current and a previous measurement
      *
      * @param circumference of the wheel
-     * @param prevRevCount the previous revolution count
-     * @param curRevCount the current revolution count
-     * @param prevTime the previous time
-     * @param curTime the current time
+     * @param prevRevCount  the previous revolution count
+     * @param curRevCount   the current revolution count
+     * @param prevTime      the previous time
+     * @param curTime       the current time
      * @return the speed in m/s
      */
-    private double calculateSpeed(double circumference, int prevRevCount, int curRevCount, long prevTime, long curTime) {
+    private double calculateSpeed(double circumference, int prevRevCount, int curRevCount, long prevTime,
+            long curTime) {
         double timeDiff = curTime - prevTime;
         double revDiff = curRevCount - prevRevCount;
         return 1000 * circumference * (revDiff / timeDiff);
@@ -111,7 +113,7 @@ public class SpeedCadenceTest_Main {
         return circumference * (curRevCount - firstRevCount);
     }
 
-    private void calcCadence(SpeedCadenceDataPage5Motion dataPage) {
+    private void calcCadence(SpeedCadenceDataPage05Motion dataPage) {
         int curCadenceRevCount = dataPage.getCumulativeRevolutions();
 
         if (firstCadenceRevCount == 0)
@@ -124,7 +126,8 @@ public class SpeedCadenceTest_Main {
         long speedEventTime = dataPage.getEventTime();
 
         // Can only calculate speed, if we've actually moved yet
-        double cadence = (prevCadenceEventTime == 0) ? 0 : calculateCadence(prevCadenceRevCount, curCadenceRevCount, prevCadenceEventTime, speedEventTime);
+        double cadence = (prevCadenceEventTime == 0) ? 0
+                : calculateCadence(prevCadenceRevCount, curCadenceRevCount, prevCadenceEventTime, speedEventTime);
 
         System.out.println("The crank is being rotated at " + cadence + " RPM.");
 

@@ -3,9 +3,9 @@ package be.glever.antplus.hrm.datapage;
 import be.glever.antplus.common.datapage.registry.AbstractDataPageRegistry;
 import be.glever.antplus.common.datapage.registry.CommonDataPageRegistry;
 import be.glever.antplus.hrm.datapage.background.*;
-import be.glever.antplus.hrm.datapage.main.HrmDataPage0Default;
-import be.glever.antplus.hrm.datapage.main.HrmDataPage4PreviousHeartBeatEvent;
-import be.glever.antplus.hrm.datapage.main.HrmDataPage5SwimIntervalSummary;
+import be.glever.antplus.hrm.datapage.main.HrmDataPage00Default;
+import be.glever.antplus.hrm.datapage.main.HrmDataPage04PreviousHeartBeatEvent;
+import be.glever.antplus.hrm.datapage.main.HrmDataPage05SwimIntervalSummary;
 
 /**
  * Registry for Hrm Data Page.
@@ -18,14 +18,14 @@ public class HrmDataPageRegistry extends AbstractDataPageRegistry {
         super(new CommonDataPageRegistry());
 
         // add hrm specific datapages here
-        add(HrmDataPage0Default.PAGE_NR, HrmDataPage0Default::new);
-        add(HrmDataPage4PreviousHeartBeatEvent.PAGE_NR, HrmDataPage4PreviousHeartBeatEvent::new);
-        add(HrmDataPage5SwimIntervalSummary.PAGE_NR, HrmDataPage5SwimIntervalSummary::new);
+        add(HrmDataPage00Default.PAGE_NR, HrmDataPage00Default::new);
+        add(HrmDataPage04PreviousHeartBeatEvent.PAGE_NR, HrmDataPage04PreviousHeartBeatEvent::new);
+        add(HrmDataPage05SwimIntervalSummary.PAGE_NR, HrmDataPage05SwimIntervalSummary::new);
 
-        add(HrmDataPage1CumulativeOperatingTime.PAGE_NR, HrmDataPage1CumulativeOperatingTime::new);
-        add(HrmDataPage2ManufacturerInformation.PAGE_NR, HrmDataPage2ManufacturerInformation::new);
-        add(HrmDataPage3ProductInformation.PAGE_NR, HrmDataPage3ProductInformation::new);
-        add(HrmDataPage6Capabilities.PAGE_NR, HrmDataPage6Capabilities::new);
-        add(HrmDataPage7BatteryStatus.PAGE_NR, HrmDataPage7BatteryStatus::new);
+        add(HrmDataPage01CumulativeOperatingTime.PAGE_NR, HrmDataPage01CumulativeOperatingTime::new);
+        add(HrmDataPage02ManufacturerInformation.PAGE_NR, HrmDataPage02ManufacturerInformation::new);
+        add(HrmDataPage03ProductInformation.PAGE_NR, HrmDataPage03ProductInformation::new);
+        add(HrmDataPage06Capabilities.PAGE_NR, HrmDataPage06Capabilities::new);
+        add(HrmDataPage07BatteryStatus.PAGE_NR, HrmDataPage07BatteryStatus::new);
     }
 }

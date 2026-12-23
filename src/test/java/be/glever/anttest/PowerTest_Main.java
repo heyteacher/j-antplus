@@ -14,7 +14,7 @@ import be.glever.ant.usb.AbstractAntUsbDevice;
 import be.glever.ant.usb.AntUsbDeviceFactory;
 import be.glever.ant.util.ByteUtils;
 import be.glever.antplus.common.datapage.AbstractAntPlusDataPage;
-import be.glever.antplus.common.datapage.DataPage70Request;
+import be.glever.antplus.common.datapage.DataPage46Request;
 import be.glever.antplus.power.PowerChannel;
 import be.glever.antplus.power.constants.PowerChannelPeriod;
 import be.glever.antplus.power.datapage.AbstractPowerDataSubPage;
@@ -151,7 +151,7 @@ public class PowerTest_Main {
     private static void requestAdvancedCapabilities(AbstractAntUsbDevice device, PowerChannel channel)
             throws InterruptedException {
         sendMessage(device, channel.getChannelNumber(),
-                new DataPage70Request(
+                new DataPage46Request(
                         2,
                         false,
                         false,
@@ -229,7 +229,7 @@ public class PowerTest_Main {
     private static void requestCrankLength(AbstractAntUsbDevice device, PowerChannel channel)
             throws InterruptedException {
         sendMessage(device, channel.getChannelNumber(),
-                new DataPage70Request(
+                new DataPage46Request(
                         2,
                         false,
                         false,

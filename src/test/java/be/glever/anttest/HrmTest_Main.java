@@ -9,9 +9,9 @@ import be.glever.ant.usb.AntUsbDeviceFactory;
 import be.glever.antplus.common.datapage.AbstractAntPlusDataPage;
 import be.glever.antplus.hrm.HRMChannel;
 import be.glever.antplus.hrm.datapage.HrmDataPageRegistry;
-import be.glever.antplus.hrm.datapage.background.HrmDataPage2ManufacturerInformation;
-import be.glever.antplus.hrm.datapage.main.HrmDataPage0Default;
-import be.glever.antplus.hrm.datapage.main.HrmDataPage4PreviousHeartBeatEvent;
+import be.glever.antplus.hrm.datapage.background.HrmDataPage02ManufacturerInformation;
+import be.glever.antplus.hrm.datapage.main.HrmDataPage00Default;
+import be.glever.antplus.hrm.datapage.main.HrmDataPage04PreviousHeartBeatEvent;
 import be.glever.anttest.stats.StatCalculator;
 import be.glever.anttest.stats.StatSummary;
 import be.glever.util.logging.Log;
@@ -47,11 +47,11 @@ public class HrmTest_Main {
             AbstractAntPlusDataPage dataPage = registry.constructDataPage(payLoad);
 
             switch (dataPage) {
-                case HrmDataPage0Default defaultDataPage ->
+                case HrmDataPage00Default defaultDataPage ->
                     LOG.debug(() -> format("PageNumber 0x%02X ComputedHeartRateInBpm %s ",
                             dataPage.getPageNumber(),
                             defaultDataPage.getComputedHeartRateInBpm()));
-                case HrmDataPage2ManufacturerInformation hrmDataPage2ManufacturerInformation -> LOG.debug(() -> format(
+                case HrmDataPage02ManufacturerInformation hrmDataPage2ManufacturerInformation -> LOG.debug(() -> format(
                         "PageNumber: 0x%02X Manufacturer Information, DeviceNumber: %s, " +
                                 "DeviceNumberAsString: %s, ManufacturerId: %s, " +
                                 "ComputedHeartRateInBpm %s",
@@ -60,7 +60,7 @@ public class HrmTest_Main {
                         hrmDataPage2ManufacturerInformation.getDeviceNumberAsString(),
                         hrmDataPage2ManufacturerInformation.getManufacturerId(),
                         hrmDataPage2ManufacturerInformation.getComputedHeartRateInBpm()));
-                case HrmDataPage4PreviousHeartBeatEvent hrmDataPage4PreviousHeartBeatEvent ->
+                case HrmDataPage04PreviousHeartBeatEvent hrmDataPage4PreviousHeartBeatEvent ->
                     calcStats(hrmDataPage4PreviousHeartBeatEvent);
                 default -> LOG.debug(() -> format("PageNumber 0x%02X", dataPage.getPageNumber()));
             }
@@ -69,7 +69,7 @@ public class HrmTest_Main {
 
     // TODO responsibility of client
 
-    private void calcStats(HrmDataPage4PreviousHeartBeatEvent dataPage) {
+    private void calcStats(HrmDataPage04PreviousHeartBeatEvent dataPage) {
         if (this.heartbeatCount != dataPage.getHeartBeatCount()) {
             this.heartbeatCount = dataPage.getHeartBeatCount();
 

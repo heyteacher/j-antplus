@@ -1,6 +1,6 @@
 package be.glever.anttest.stats;
 
-import be.glever.antplus.hrm.datapage.main.HrmDataPage4PreviousHeartBeatEvent;
+import be.glever.antplus.hrm.datapage.main.HrmDataPage04PreviousHeartBeatEvent;
 import be.glever.util.logging.Log;
 
 import java.util.ArrayList;
@@ -13,13 +13,13 @@ public class StatCalculator {
     public static final long HEARTBEAT_ROLLOVER = 64000;
     public static final long HEARTBEAT_ROLLOVER_IN_MILLIS = 62500; // 1000 * (HEARTBEAT_ROLLOVER / 1024);
     private static final Log LOG = Log.getLogger(StatCalculator.class);
-    private final List<HrmDataPage4PreviousHeartBeatEvent> heartBeats = new ArrayList<>();
+    private final List<HrmDataPage04PreviousHeartBeatEvent> heartBeats = new ArrayList<>();
 
-    private static boolean isNewHeartBeatEventTime(HrmDataPage4PreviousHeartBeatEvent page) {
+    private static boolean isNewHeartBeatEventTime(HrmDataPage04PreviousHeartBeatEvent page) {
         return page.getPreviousHeartBeatEventTime() < page.getHeartBeatEventTime();
     }
 
-    public StatSummary push(HrmDataPage4PreviousHeartBeatEvent dataPage) {
+    public StatSummary push(HrmDataPage04PreviousHeartBeatEvent dataPage) {
         if (isNewHeartBeatEventTime(dataPage)) {
             heartBeats.add(dataPage);
         }
@@ -31,7 +31,7 @@ public class StatCalculator {
         statSummary.setLastHeartBeat(heartBeats.getLast());
 
         final int listSize = 500;
-        List<HrmDataPage4PreviousHeartBeatEvent> periodHeartBeats = getLast(heartBeats, listSize);
+        List<HrmDataPage04PreviousHeartBeatEvent> periodHeartBeats = getLast(heartBeats, listSize);
 
         double meanRr = calcMeanRr(periodHeartBeats);
         double standardDeviationDelta = calcStdDevRr(periodHeartBeats, meanRr);
@@ -55,27 +55,27 @@ public class StatCalculator {
         return statSummary;
     }
 
-    private List<HrmDataPage4PreviousHeartBeatEvent> getLast(List<HrmDataPage4PreviousHeartBeatEvent> heartBeats,
+    private List<HrmDataPage04PreviousHeartBeatEvent> getLast(List<HrmDataPage04PreviousHeartBeatEvent> heartBeats,
             int slice) {
         return heartBeats.size() < slice ? heartBeats
                 : heartBeats.subList(heartBeats.size() - slice, heartBeats.size());
     }
 
-    private double calcStdDevRr(List<HrmDataPage4PreviousHeartBeatEvent> periodHeartBeats, double meanDelta) {
+    private double calcStdDevRr(List<HrmDataPage04PreviousHeartBeatEvent> periodHeartBeats, double meanDelta) {
         return periodHeartBeats.stream()
                 .mapToDouble(page -> Math.abs(meanDelta - (calcRr(page))))
                 .average()
                 .orElse(0);
     }
 
-    private double calcMeanRr(List<HrmDataPage4PreviousHeartBeatEvent> periodHeartBeats) {
+    private double calcMeanRr(List<HrmDataPage04PreviousHeartBeatEvent> periodHeartBeats) {
         return periodHeartBeats.stream()
                 .mapToDouble(this::calcRr)
                 .average()
                 .orElse(0);
     }
 
-    private double calcRr(HrmDataPage4PreviousHeartBeatEvent page) {
+    private double calcRr(HrmDataPage04PreviousHeartBeatEvent page) {
         double curTime = page.getHeartBeatEventTime();
         double prevTime = page.getPreviousHeartBeatEventTime();
         if (curTime < prevTime) {
@@ -84,7 +84,7 @@ public class StatCalculator {
         return curTime - prevTime;
     }
 
-    private double calcRmssd(List<HrmDataPage4PreviousHeartBeatEvent> periodHeartBeats) {
+    private double calcRmssd(List<HrmDataPage04PreviousHeartBeatEvent> periodHeartBeats) {
         double squareSuccessiveDiffs = 0;
         int size = periodHeartBeats.size() - 1;
         for (int i = 0; i < size; i++) {

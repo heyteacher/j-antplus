@@ -10,8 +10,8 @@ import be.glever.antplus.fec.FecChannel;
 import be.glever.antplus.fec.FecState;
 import be.glever.antplus.fec.HeartRateDataSource;
 import be.glever.antplus.fec.datapage.FecDataPageRegistry;
-import be.glever.antplus.fec.datapage.main.FecDataPage16GeneralFeData;
-import be.glever.antplus.fec.datapage.main.FecDataPage25Bike;
+import be.glever.antplus.fec.datapage.main.FecDataPage10GeneralFeData;
+import be.glever.antplus.fec.datapage.main.FecDataPage19Bike;
 import be.glever.util.logging.Log;
 
 import java.io.IOException;
@@ -51,7 +51,7 @@ public class FecTest_Main {
 
             LOG.debug(() -> "Received data page " + dataPage);
 
-            if (dataPage instanceof FecDataPage25Bike fecDataPage) {
+            if (dataPage instanceof FecDataPage19Bike fecDataPage) {
                 int instantaneousPower = fecDataPage.getInstantaneousPower();
                 int accumulatedPower = fecDataPage.getAccumulatedPower();
                 int instantaneousCadence = fecDataPage.getInstantaneousCadence();
@@ -61,7 +61,7 @@ public class FecTest_Main {
                 System.out.println("Instant cadence: " + instantaneousCadence);
                 System.out.println();
             }
-            if (dataPage instanceof FecDataPage16GeneralFeData fecDataPage) {
+            if (dataPage instanceof FecDataPage10GeneralFeData fecDataPage) {
                 boolean distanceTraveledEnabled = fecDataPage.isDistanceTraveledEnabled();
                 boolean isVirtualSpeed = fecDataPage.isVirtualSpeed();
                 Optional<HeartRateDataSource> heartRateSource = fecDataPage.getHeartRateSource();

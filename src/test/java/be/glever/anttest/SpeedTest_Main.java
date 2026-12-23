@@ -7,7 +7,7 @@ import be.glever.ant.usb.AntUsbDeviceFactory;
 import be.glever.antplus.common.datapage.AbstractAntPlusDataPage;
 import be.glever.antplus.speedcadence.SpeedChannel;
 import be.glever.antplus.speedcadence.datapage.SpeedCadenceDataPageRegistry;
-import be.glever.antplus.speedcadence.datapage.main.SpeedCadenceDataPage5Motion;
+import be.glever.antplus.speedcadence.datapage.main.SpeedCadenceDataPage05Motion;
 import be.glever.util.logging.Log;
 
 import java.io.IOException;
@@ -42,8 +42,8 @@ public class SpeedTest_Main {
             AbstractAntPlusDataPage dataPage = registry.constructDataPage(payLoad);
 
             LOG.debug(() -> "Received data page " + dataPage.toString());
-            if (dataPage instanceof SpeedCadenceDataPage5Motion) {
-                calcSpeedDistance((SpeedCadenceDataPage5Motion) dataPage);
+            if (dataPage instanceof SpeedCadenceDataPage05Motion) {
+                calcSpeedDistance((SpeedCadenceDataPage05Motion) dataPage);
             }
         }
         // else {
@@ -51,7 +51,7 @@ public class SpeedTest_Main {
         // }
     }
 
-    private void calcSpeedDistance(SpeedCadenceDataPage5Motion dataPage) {
+    private void calcSpeedDistance(SpeedCadenceDataPage05Motion dataPage) {
         int curRevCount = dataPage.getCumulativeRevolutions();
 
         if (firstSpeedRevCount == 0)
