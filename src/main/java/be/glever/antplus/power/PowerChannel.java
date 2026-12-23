@@ -39,7 +39,7 @@ public class PowerChannel extends AntChannel {
 	 * @param device the device to pair with
 	 */
 	public PowerChannel(AbstractAntUsbDevice device) {
-		this(device, PowerChannelPeriod.PERIOD_4_HERTZ);
+		this(device, PowerChannelPeriod.PERIOD4HERTZ);
 	}
 
 	/**
@@ -59,7 +59,7 @@ public class PowerChannel extends AntChannel {
 	 * @param deviceNumber the device number
 	 */
 	public PowerChannel(AbstractAntUsbDevice device, Long deviceNumber) {
-		this(device, deviceNumber, PowerChannelPeriod.PERIOD_4_HERTZ);
+		this(device, deviceNumber, PowerChannelPeriod.PERIOD4HERTZ);
 	}
 
 	/**

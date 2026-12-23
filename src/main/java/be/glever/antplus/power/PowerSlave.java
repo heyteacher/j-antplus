@@ -63,7 +63,7 @@ public class PowerSlave {
             throw new RuntimeException("Could set channelId");
         }
         ChannelPeriodMessage channelPeriodMessage = new ChannelPeriodMessage(channelNumber,
-                PowerChannelPeriod.PERIOD_4_HERTZ.getValue());
+                PowerChannelPeriod.PERIOD4HERTZ.getValue());
         ChannelEventOrResponseMessage channelPeriodResponseMessage = (ChannelEventOrResponseMessage) abstractAntUsbDevice
                 .sendBlocking(channelPeriodMessage);
         if (channelPeriodResponseMessage.getResponseCode() != ChannelEventResponseCode.RESPONSE_NO_ERROR) {
