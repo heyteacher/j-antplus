@@ -57,45 +57,58 @@ public class PowerDataPage13TorqueEffectivenessPedalSmoothness extends AbstractP
     }
 
     /**
-     * Torque smoothness of the left crank, invalid if 0xFF
+     * Returns true if the sensor send combined pedal smoothness
+     * (rightPedalSmoothness == 0xFE).
+     * 
+     * @return true if the sensor send combined pedal smoothness.
+     */
+    public boolean isCombinedPedalSmoothness() {
+        return getPageSpecificBytes()[4] == 0xFE;
+    }
+
+    /**
+     * Torque smoothness of the left
+     * <p>
+     * if sensor send combined pedal smoothness
+     * (rightPedalSmoothness 0xFE) then returns null.
      * <p>
      * Unit: 0.5%
      * Range: 0-100%
      * 
      * @return the left pedal smoothness.
      */
-    public int getLeftPedalSmoothness() {
-        if (getRightPedalSmoothness() == 0xFF)
-            return 0xFF;
-
-        return getPageSpecificBytes()[3];
+    public Integer getLeftPedalSmoothness() {
+        return !isCombinedPedalSmoothness() ? (int) getPageSpecificBytes()[3] : null;
     }
 
     /**
-     * Torque smoothness of the right crank, invalid if 0xFF
+     * Torque smoothness of the right crank
+     * <p>
+     * if sensor send combined pedal smoothness (0xFE),
+     * returns null.
      * <p>
      * Unit: 0.5%
      * Range: 0-100%
      * 
      * @return the right pedal smoothness.
      */
-    public int getRightPedalSmoothness() {
-        return getPageSpecificBytes()[4];
+    public Integer getRightPedalSmoothness() {
+        return !isCombinedPedalSmoothness() ? (int) getPageSpecificBytes()[4] : null;
     }
 
     /**
-     * Combined torque smoothness of the left and right crank, invalid if 0xFF
+     * Combined torque smoothness of the left and right crank.
      * <p>
-     * Unit: 0.5%
-     * Range: 0-100%
+     * If the sensor is able to split between the left and right
+     * (rightPedalSmoothness != 0xFE), returns null.
+     * <p>
+     * Unit: %
+     * Range: 0-100
      * 
      * @return the combined pedal smoothness.
      */
-    public int getCombinedPedalSmoothness() {
-        if (getRightPedalSmoothness() != 0xFF)
-            return 0xFF;
-
-        return getPageSpecificBytes()[3];
+    public Integer getCombinedPedalSmoothness() {
+        return isCombinedPedalSmoothness() ? (int) getPageSpecificBytes()[3] : null;
     }
 
     @Override
@@ -106,8 +119,9 @@ public class PowerDataPage13TorqueEffectivenessPedalSmoothness extends AbstractP
     @Override
     public String toString() {
         return String.format(
-                "page 0x%02X TorqueEffectivenessPedalSmoothness leftTorqueEffectiveness %d rightTorqueEffectiveness %d leftPedalSmoothness %d rightPedalSmoothness %d combinedPedalSmoothness %d",
+                "page 0x%02X TorqueEffectivenessPedalSmoothness leftTorqueEffectiveness %d rightTorqueEffectiveness %d isCombinedPedalSmoothness %b leftPedalSmoothness %d rightPedalSmoothness %d combinedPedalSmoothness %d",
                 PAGE_NR, getLeftTorqueEffectiveness(), getRightTorqueEffectiveness(),
-                getLeftPedalSmoothness(), getRightPedalSmoothness(), getCombinedPedalSmoothness());
+                getLeftPedalSmoothness(), isCombinedPedalSmoothness(), getRightPedalSmoothness(),
+                getCombinedPedalSmoothness());
     }
 }
