@@ -23,15 +23,14 @@ public class PowerDataPage02GetSetParameters extends AbstractAntPlusDataPage {
      *
      * @param dataPageBytes the data page bytes of page
      */
-    public PowerDataPage02GetSetParameters
-            (byte[] dataPageBytes) {
+    public PowerDataPage02GetSetParameters(byte[] dataPageBytes) {
         super(dataPageBytes);
     }
 
     /**
      * Set parameters for a subpage.
      *
-     * @param subPage  the subpage to set
+     * @param subPage the subpage to set
      */
     @SuppressWarnings("true")
     public PowerDataPage02GetSetParameters(AbstractPowerDataSubPage subPage) {
@@ -58,13 +57,13 @@ public class PowerDataPage02GetSetParameters extends AbstractAntPlusDataPage {
      * @return the subpage based on the subpage number
      */
     public AbstractPowerDataSubPage getSubPage() {
-        byte[] subPagePayload =  Arrays.copyOfRange(getDataPageBytes(), 1, getDataPageBytes().length);
+        byte[] subPagePayload = Arrays.copyOfRange(getDataPageBytes(), 1, getDataPageBytes().length);
         switch (getSubPageNumber()) {
             case PowerDataSubPage01CrankParameters.SUB_PAGE_NR -> {
                 return new PowerDataSubPage01CrankParameters(subPagePayload);
             }
-            case PowerDataSubPage254AdvancedCapabilities2.SUB_PAGE_NR -> {
-                return new PowerDataSubPage254AdvancedCapabilities2(subPagePayload);
+            case PowerDataSubPageFEAdvancedCapabilities2.SUB_PAGE_NR -> {
+                return new PowerDataSubPageFEAdvancedCapabilities2(subPagePayload);
             }
             default ->
                 throw new IllegalStateException("Unknown subpage number: " + getSubPageNumber());
@@ -74,6 +73,6 @@ public class PowerDataPage02GetSetParameters extends AbstractAntPlusDataPage {
 
     @Override
     public String toString() {
-        return format("PageNumber: 0x%02X, %s" , getPageNumber() , getSubPage());
+        return format("page 0x%02X %s", getPageNumber(), getSubPage());
     }
 }
